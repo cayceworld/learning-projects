@@ -1,0 +1,57 @@
+@import "../../styles/global";
+
+.container {
+  margin: 0 25px;
+  border: 1px solid #000;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "input button";
+  gap: 15px;
+  padding: 20px;
+  box-shadow: 10px 5px 5px rgba(97, 97, 97, 0.178);
+
+  @include for-mobile-l {
+    grid-template-areas:
+      "header header"
+      "input input"
+      "button button";
+  }
+}
+
+.header {
+  grid-area: header;
+  font-size: 18px;
+  text-align: center;
+}
+
+.input {
+  grid-area: input;
+  border: 1px solid #000;
+  border-radius: 7px;
+  padding: 10px;
+
+  &:focus {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  }
+}
+
+.sing_cta {
+  grid-area: button;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #3c80e6;
+  color: #f9f5eb;
+  outline: none;
+  border: none;
+  border-radius: 7px;
+  font-family: serif;
+  padding: 10px;
+
+  &:hover {
+    background-color: #3169be;
+  }
+  &:active {
+    color: #3169be;
+  }
+}

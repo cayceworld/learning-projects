@@ -1,10 +1,21 @@
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import SignIn from "./components/SignIn/SignIn";
 import { io } from "socket.io-client";
-import "./App.css";
 
 const socket = io("http://localhost:4000");
 
-function App() {
-  return <div className="App">Hello World!</div>;
-}
+const App: React.FC = () => {
+  console.log(socket);
+  return (
+    <BrowserRouter>
+      <div className="content">
+        <Routes>
+          <Route path="/" element={<SignIn /* socket={socket} */ />}></Route>
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
+};
 
 export default App;

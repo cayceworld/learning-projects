@@ -15,7 +15,13 @@ yarn start
 
 ```bash
 npm install
-npm start
+
+# development
+npm run start:dev
+
+# production
+npm run build
+npm run start:prod
 ```
 
 ## Branches

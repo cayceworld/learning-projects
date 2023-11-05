@@ -7,13 +7,16 @@ import { io } from "socket.io-client";
 const socket = io("http://localhost:4000");
 
 const App: React.FC = () => {
-  console.log(socket);
+  console.log("socket:", socket);
   return (
     <BrowserRouter>
       <div className="content">
         <Routes>
-          <Route path="/" element={<SignInPage /* socket={socket} */ />}></Route>
-          <Route path="/chat" element={<ChatPage />}></Route>
+          <Route
+            path="/"
+            element={<SignInPage /* socket={socket} */ />}
+          ></Route>
+          <Route path="/chat" element={<ChatPage socket={socket} />}></Route>
         </Routes>
       </div>
     </BrowserRouter>

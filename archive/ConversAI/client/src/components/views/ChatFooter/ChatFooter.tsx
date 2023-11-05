@@ -1,12 +1,20 @@
 import React, { useState } from "react";
+import { Socket } from "socket.io-client";
 import styles from "./ChatFooter.module.scss";
 
-const ChatFooter: React.FC = () => {
+const ChatFooter: React.FC<{ socket: Socket }> = ({ socket }) => {
   const [message, setMessage] = useState("");
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({ userName: localStorage.getItem("userName"), message });
+    if (message.trim() && localStorage.getItem("userName")) {
+      socket.emit("message", {
+        text: message,
+        name: localStorage.getItem("userName"),
+        id: `${socket.id}${Math.random()}`,
+        socketID: socket.id,
+      });
+    }
     setMessage("");
   };
   return (

@@ -4,7 +4,7 @@ This is a web chat for group conversations with AI.
 
 ## Install and run
 
-- From client/convers-ai-chat folder run:
+- From client run:
 
 ```bash
 yarn install

@@ -4,7 +4,7 @@ This is a web chat for group conversations with AI.
 
 ## Install and run
 
-- From client run:
+- From client folder run:
 
 ```bash
 yarn install

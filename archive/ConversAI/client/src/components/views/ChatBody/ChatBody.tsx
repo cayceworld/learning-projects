@@ -1,8 +1,13 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { ChatMessage } from "../../pages/ChatPage/ChatPage";
+import { Socket } from "socket.io-client";
 import styles from "./ChatBody.module.scss";
 
-const ChatBody: React.FC = () => {
+const ChatBody: React.FC<{ messages: ChatMessage[]; socket: Socket }> = ({
+  messages,
+  socket,
+}) => {
   const navigate = useNavigate();
 
   const handleLeaveChat = () => {
@@ -10,6 +15,7 @@ const ChatBody: React.FC = () => {
     navigate("/");
     window.location.reload();
   };
+
 
   return (
     <>
@@ -20,22 +26,24 @@ const ChatBody: React.FC = () => {
         </button>
       </header>
 
-      {/*This shows messages sent from you*/}
       <div className={styles.container}>
-        <div className={styles.chats}>
-          <p className={styles.sender_name}>You</p>
-          <div className={styles.message_sender}>
-            <p>Hello there</p>
-          </div>
-        </div>
-
-        {/*This shows messages received by you*/}
-        <div className={styles.chats}>
-          <p>Other</p>
-          <div className={styles.recipient}>
-            <p>Hey, I&apos;m good, you? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum architecto dolorum, quas optio molestiae facilis adipisci repellat doloremque cum nemo quaerat voluptates voluptatem, officia sunt quis ducimus accusantium vitae laborum.</p>
-          </div>
-        </div>
+        {messages.map((message) =>
+          message.socketId === socket.id ? (
+            <div className={styles.chats} key={message.id}>
+              <p className={styles.sender_name}>You</p>
+              <div className={styles.message_sender}>
+                <p>{message.text}</p>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.chats} key={message.id}>
+              <p>{message.name}</p>
+              <div className={styles.recipient}>
+                <p>{message.text}</p>
+              </div>
+            </div>
+          )
+        )}
 
         {/*This is triggered when a user is typing*/}
         <div className={styles.status}>{/* <p>Someone is typing...</p> */}</div>

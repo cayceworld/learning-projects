@@ -5,18 +5,22 @@ import styles from "./ChatFooter.module.scss";
 const ChatFooter: React.FC<{ socket: Socket }> = ({ socket }) => {
   const [message, setMessage] = useState("");
 
+  //console.log("message", message);
+
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (message.trim() && localStorage.getItem("userName")) {
+      console.log("run");
       socket.emit("message", {
         text: message,
         name: localStorage.getItem("userName"),
         id: `${socket.id}${Math.random()}`,
-        socketID: socket.id,
+        socketId: socket.id,
       });
     }
     setMessage("");
   };
+
   return (
     <div className={styles.footer}>
       <form className={styles.form} onSubmit={handleSendMessage}>

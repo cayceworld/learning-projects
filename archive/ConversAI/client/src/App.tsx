@@ -7,7 +7,7 @@ import { io } from "socket.io-client";
 const socket = io("http://localhost:4000");
 
 const App: React.FC = () => {
-  console.log("socket:", socket);
+
   return (
     <BrowserRouter>
       <div className="content">

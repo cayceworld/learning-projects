@@ -25,6 +25,10 @@ export default class SocketServer {
     this.ioServer.on("connection", (socket) => {
       console.log(socket.id, "Socket connected");
 
+      socket.on("message", (data) => {
+        this.ioServer.emit("messageResponse", data);
+      });
+
       socket.on("disconnect", () => {
         console.log(socket.id, "Socket disconnected");
       });

@@ -1,7 +1,8 @@
 import React from "react";
+import { Socket } from "socket.io-client";
 import styles from "./ChatBar.module.scss";
 
-const ChatBar: React.FC = () => {
+const ChatBar: React.FC<{ socket: Socket }> = () => {
   return (
     <div className={styles.sidebar}>
       <h2>Open Chat</h2>

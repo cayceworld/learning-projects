@@ -1,9 +1,13 @@
+import { Socket } from "socket.io";
+
 export interface ServerToClientEvents {
   serverError: (description: string) => void;
+  messageResponse: (data: Socket) => void;
 }
 
 export interface ClientToServerEvents {
   requestTestError: () => void; // only for debugging
+  message: (data: Socket) => void;
 }
 
 // Internal events (server to server)

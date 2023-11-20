@@ -1,4 +1,4 @@
-@import "../../styles/global";
+@import "../../../styles/global";
 
 .container {
   margin: 0 25px;
@@ -16,6 +16,8 @@
       "header header"
       "input input"
       "button button";
+    border: none;
+    box-shadow: none;
   }
 }
 
@@ -32,7 +34,7 @@
   padding: 10px;
 
   &:focus {
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
   }
 }
 
@@ -40,7 +42,7 @@
   grid-area: button;
   font-size: 16px;
   cursor: pointer;
-  background-color: #3c80e6;
+  background-color: $primary;
   color: #f9f5eb;
   outline: none;
   border: none;
@@ -49,9 +51,13 @@
   padding: 10px;
 
   &:hover {
-    background-color: #3169be;
+    background-color: $primary-dark;
   }
   &:active {
-    color: #3169be;
+    transform: translate(0, 3px);
+    transition: transform 0.3s ease-out;
+  }
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
   }
 }

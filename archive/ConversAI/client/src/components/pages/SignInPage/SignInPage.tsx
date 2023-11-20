@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "./SignIn.module.scss";
+import styles from "./SignInPage.module.scss";
 
-const SignIn: React.FC = () => {
+const SignInPage: React.FC = () => {
   const navigate = useNavigate();
   const [userName, setUserName] = useState("");
 
@@ -32,4 +32,4 @@ const SignIn: React.FC = () => {
   );
 };
 
-export default SignIn;
+export default SignInPage;

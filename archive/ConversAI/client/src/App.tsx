@@ -14,7 +14,7 @@ const App: React.FC = () => {
         <Routes>
           <Route
             path="/"
-            element={<SignInPage /* socket={socket} */ />}
+            element={<SignInPage  socket={socket}  />}
           ></Route>
           <Route path="/chat" element={<ChatPage socket={socket} />}></Route>
         </Routes>

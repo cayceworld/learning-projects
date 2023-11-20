@@ -22,11 +22,18 @@ export default class SocketServer {
   }
 
   private initSockets() {
+    let users: SocketData[] = [];
     this.ioServer.on("connection", (socket) => {
       console.log(socket.id, "Socket connected");
 
       socket.on("message", (data) => {
         this.ioServer.emit("messageResponse", data);
+      });
+
+      socket.on("newUser", (data) => {
+        users.push(data);
+        console.log("users", users);
+        socket.emit("newUserResponse", users);
       });
 
       socket.on("disconnect", () => {

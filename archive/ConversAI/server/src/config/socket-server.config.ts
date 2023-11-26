@@ -1,9 +1,8 @@
 import { ServerOptions } from "socket.io";
+import { corsOptions } from "./cors.config";
 
 const socketServerOptions: Partial<ServerOptions> = {
-  cors: {
-    origin: process.env.CORS_ORIGIN || "http://localhost:3000"
-  }
+  cors: corsOptions
 };
 
 export default socketServerOptions;

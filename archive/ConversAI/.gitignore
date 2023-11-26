@@ -6,3 +6,6 @@
 
 # Ignore compiled typescript
 /server/dist
+
+# Ignore secrets
+/**/*.env

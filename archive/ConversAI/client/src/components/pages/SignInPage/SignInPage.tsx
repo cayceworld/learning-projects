@@ -1,23 +1,34 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./SignInPage.module.scss";
-import { Socket } from "socket.io-client";
+import { signIn } from "../../../utils/api";
+import useAuth from "../../../hooks/useAuth";
 
-const SignInPage: React.FC<{ socket: Socket }> = ({ socket }) => {
+const SignInPage: React.FC = () => {
   const navigate = useNavigate();
+  const { setAuth } = useAuth();
   const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    localStorage.setItem("userName", userName);
-    socket.emit("newUser", { userName, socketID: socket.id });
-    navigate("/chat");
+    try {
+      const { user, accessToken } = await signIn(userName, password);
+
+      setAuth({
+        user,
+        accessToken
+      });
+      navigate("/chat");
+    } catch (err) {
+      console.error("Error while signing in:", err);
+    }
   };
+
   return (
     <form className={styles.container} onSubmit={handleSubmit}>
       <h2 className={styles.header}>
-        Welcome to ConversAI chat. <br /> Please, type your username to
-        continue.{" "}
+        Welcome to ConversAI chat. <br /> Please, sign in to continue.{" "}
       </h2>
       <input
         type="text"
@@ -26,9 +37,20 @@ const SignInPage: React.FC<{ socket: Socket }> = ({ socket }) => {
         name="username"
         id="username"
         placeholder="username"
-        className={styles.input}
+        className={styles.username_input}
         value={userName}
         onChange={(e) => setUserName(e.target.value)}
+      />
+      <input
+        type="text"
+        minLength={8}
+        maxLength={32}
+        name="password"
+        id="password"
+        placeholder="password"
+        className={styles.password_input}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
       />
       <button className={styles.sing_cta}>Sign In</button>
     </form>

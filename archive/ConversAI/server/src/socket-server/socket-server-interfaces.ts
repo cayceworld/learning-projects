@@ -1,18 +1,28 @@
-import { Socket } from "socket.io";
+import { PublicUser } from "../express-app/resources/auth/user.entity";
+import { ChatMessage } from "./chat/Chat";
 
 export interface ServerToClientEvents {
   serverError: (description: string) => void;
-  messageResponse: (data: Socket) => void;
+
+  userConnected: (connectedUser: PublicUser) => void;
+
+  userDisconnected: (disconnectedUser: PublicUser) => void;
+
+  newMessage: (message: ChatMessage) => void;
+
+  chatHistory: (history: ChatMessage[]) => void;
+
+  updateMembers: (members: PublicUser[]) => void;
 }
 
 export interface ClientToServerEvents {
-  requestTestError: () => void; // only for debugging
-  message: (data: Socket) => void;
+  userSendMessage: (message: string) => void;
 }
 
 // Internal events (server to server)
 export interface InterServerEvents {}
 
-export interface SocketData {
-  // TODO user: User;
+// Data that stores in socket.data
+export interface ChatSocketData {
+  user: PublicUser;
 }

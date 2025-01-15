@@ -6,7 +6,9 @@
   display: grid;
   grid-template-areas:
     "header header"
-    "input button";
+    "username_input username_input"
+    "password_input password_input"
+    "button button";
   gap: 15px;
   padding: 20px;
   box-shadow: 10px 5px 5px rgba(97, 97, 97, 0.178);
@@ -14,7 +16,8 @@
   @include for-mobile-l {
     grid-template-areas:
       "header header"
-      "input input"
+      "username_input username_input"
+      "password_input password_input"
       "button button";
     border: none;
     box-shadow: none;
@@ -27,8 +30,19 @@
   text-align: center;
 }
 
-.input {
-  grid-area: input;
+.username_input {
+  grid-area: username_input;
+  border: 1px solid #000;
+  border-radius: 7px;
+  padding: 10px;
+
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
+  }
+}
+
+.password_input {
+  grid-area: password_input;
   border: 1px solid #000;
   border-radius: 7px;
   padding: 10px;

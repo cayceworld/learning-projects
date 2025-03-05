@@ -15,8 +15,7 @@ function createCounter ():{increment: () => number, get: () => number} {
     const counter = {
         increment: () => base++, 
         get: () => base
-    }
-    
+    } 
     return counter; 
 }
 

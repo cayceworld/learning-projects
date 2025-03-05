@@ -19,7 +19,6 @@ function createCounter ():{increment: () => number, get: () => number} {
     return counter; 
 }
 
-
 // Example Usage:
 const counter = createCounter();
 const counterTwo = createCounter(); 

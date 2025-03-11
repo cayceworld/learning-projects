@@ -13,7 +13,6 @@ console.log(user); // { name: "Alice", age: 30, status: "active" }
 
 
 function addStatus<T extends Record<string, any>> (arg: T):T & {status: string} {
-    arg.status = 'active'; 
-    return arg; 
-};
+    return {...arg, status: "success"};
+}
 

@@ -3,7 +3,6 @@
 // 1. Accepts an array of strings
 // 2. Ensures the input is not modified inside the function
 // 3. Returns a new array where all strings are uppercased
-
 // Use `readonly` to enforce immutability of input
 
 // Example:

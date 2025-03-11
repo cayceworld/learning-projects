@@ -8,11 +8,11 @@
 // - Use `Record` if needed
 
 // Example Usage:
-const user = addStatus({ name: "Alice", age: 30 });
+const user = addStatus({name: "Alice", age: 30});
 console.log(user); // { name: "Alice", age: 30, status: "active" }
 
 
-function addStatus<T extends Record<string, any>> (arg: T):T & {status: string} {
+function addStatus<T extends Record<string, any>>(arg: T): T & { status: string } {
     return {...arg, status: "success"};
 }
 

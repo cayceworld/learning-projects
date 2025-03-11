@@ -21,4 +21,3 @@ function freezeStrings<T extends readonly ['a', 'b', 'c']> (array: T): string[]{
     
     return result; 
 }
-

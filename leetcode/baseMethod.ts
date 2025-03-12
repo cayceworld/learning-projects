@@ -8,28 +8,28 @@
 
 
 const base = {
-    baseMethod(){
+    baseMethod() {
         console.log(`Hi, I'm a base method`);
-    }, 
-    stolenMethod(){
+    },
+    stolenMethod() {
         console.log(`this method was stolen, so you can't see it`)
     }
 };
 
-const child = Object.create(base); 
+const child = Object.create(base);
 
-child.baseMethod = function (){
+child.baseMethod = function () {
     console.log(`Hi, I'm a base method of the child`);
 };
 
-for (let property in child){
-    if(typeof child[property] === 'function'){
-            if(child.hasOwnProperty(property)){
-        console.log('yes, I have it!')
-    } else {
-        child[property](); 
+for (let property in child) {
+    if (typeof child[property] === 'function') {
+        if (child.hasOwnProperty(property)) {
+            console.log('yes, I have it!')
+        } else {
+            child[property]();
+        }
     }
-    }
-    
+
 
 }

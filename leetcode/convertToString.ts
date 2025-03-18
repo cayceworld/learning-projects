@@ -12,9 +12,10 @@
 // 4. Call it with strings, numbers, and objects
 
 
-function convertToString <T> (array: T[]): string[] {
+function convertToString<T>(array: T[]): string[] {
     return array.map((element) => `${JSON.stringify(element)}`)
 }
-console.log(convertToString([1,2,4,5,6]))
+
+console.log(convertToString([1, 2, 4, 5, 6]))
 console.log(convertToString([true, false, true]))
 console.log(convertToString([{name: 'Vlad', age: 26}, {name: 'Vladosik', age: 24}]))

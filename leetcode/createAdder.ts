@@ -5,14 +5,10 @@
 // That inner function returns base + x
 
 
+function createAdder(base: number): (x: number) => number {
 
-
-
-
-function createAdder (base: number): (x:number) => number {
-
-    return function inner (x:number) {
-        return base + x; 
+    return function inner(x: number) {
+        return base + x;
     }
 }
 

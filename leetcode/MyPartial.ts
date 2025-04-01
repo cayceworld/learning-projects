@@ -16,4 +16,4 @@ type MyPartial<T> = {
 type A = MyPartial<User>;
 // Result: { id?: number; name?: string }
 
-const A:A = { id: 21} 
+const A: A = {id: 21}

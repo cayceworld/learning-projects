@@ -3,7 +3,7 @@
 // Extract the full argument list as a tuple
 
 
-type MyParameters <T> = T extends (...args: infer Args) => any ? Args : never; 
+type MyParameters<T> = T extends (...args: infer Args) => any ? Args : never;
 
 // Example:
 type A = MyParameters<(x: number, y: string) => void>; // [number, string]

@@ -4,9 +4,9 @@
 // - Returns the first item: T[0]
 
 
-function firstArrItem< T extends any[]> (arr: T):T[0]{
+function firstArrItem<T extends any[]>(arr: T): T[0] {
     console.log(arr[0])
-    return arr[0]; 
+    return arr[0];
 };
 
 

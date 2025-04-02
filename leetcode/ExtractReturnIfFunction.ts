@@ -3,8 +3,7 @@
 // If not, return 'never'
 
 
-
-type ExtractReturnIfFunction<T> = T extends (...args: any[]) => any ? ReturnType<T> : never; 
+type ExtractReturnIfFunction<T> = T extends (...args: any[]) => any ? ReturnType<T> : never;
 
 // Example:
 type A = ExtractReturnIfFunction<() => number>;  // number

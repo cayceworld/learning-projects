@@ -11,11 +11,8 @@
 
 
 function createPasswordChecker(password: string): (passwordToCheck: string) => boolean {
-    return (passwordToCheck:string) => password === passwordToCheck; 
+    return (passwordToCheck: string) => password === passwordToCheck;
 };
-
-
-
 
 
 const checkPassword = createPasswordChecker('secret');

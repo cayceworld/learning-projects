@@ -8,25 +8,24 @@
 // count must be private — not accessible outside
 
 
+function createCounter(): { increment: () => number, get: () => number } {
+    let base = 0;
 
-function createCounter ():{increment: () => number, get: () => number} {
-    let base = 0; 
-    
     const counter = {
-        increment: () => base++, 
+        increment: () => base++,
         get: () => base
-    } 
-    return counter; 
+    }
+    return counter;
 }
 
 // Example Usage:
 const counter = createCounter();
-const counterTwo = createCounter(); 
+const counterTwo = createCounter();
 
-counter.increment(); 
 counter.increment();
 counter.increment();
-console.log(counter.get()); 
-console.log(counterTwo.get()); 
+counter.increment();
+console.log(counter.get());
+console.log(counterTwo.get());
 
 //console.log(counter.count); // undefined or inaccessible

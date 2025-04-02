@@ -10,19 +10,24 @@
 // The internal score must not be accessible directly
 
 
-
-
-
-
-function createScoreTracker(): { add: (points: number) => void, subtract: (points: number) => void, getScore: () => number } {
+function createScoreTracker(): {
+    add: (points: number) => void,
+    subtract: (points: number) => void,
+    getScore: () => number
+} {
     let score = 0;
     return {
-        add: (points) => { score += points },
-        subtract: (points) => { score -= points },
-        getScore: () => { return score }
+        add: (points) => {
+            score += points
+        },
+        subtract: (points) => {
+            score -= points
+        },
+        getScore: () => {
+            return score
+        }
     }
-} 
-
+}
 
 
 // Example Usage:

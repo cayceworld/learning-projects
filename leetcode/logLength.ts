@@ -9,11 +9,11 @@
 // Example Usage:
 logLength("hello");       // logs: 5
 logLength([1, 2, 3]);     // logs: 3
-logLength({ length: 10 }); // logs: 10
+logLength({length: 10}); // logs: 10
 
 
-function logLength <T extends {length: number}>(arg: T): T {
-    console.log(arg.length); 
-    return arg; 
+function logLength<T extends { length: number }>(arg: T): T {
+    console.log(arg.length);
+    return arg;
 }
 

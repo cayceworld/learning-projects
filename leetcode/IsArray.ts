@@ -8,12 +8,12 @@ type A = IsArray<string[]>; // expected: true
 type B = IsArray<number>;   // expected: false
 
 
-type Handler<T> = IsArray<T> extends true 
-  ? (items: T) => void 
-  : (item: T) => void;
+type Handler<T> = IsArray<T> extends true
+    ? (items: T) => void
+    : (item: T) => void;
 
 
-const animals  = ['dog', 'cat', 'bird']; 
+const animals = ['dog', 'cat', 'bird'];
 
 const payouts = [243, 12, 45];
 
@@ -21,7 +21,7 @@ const payouts = [243, 12, 45];
 const handleStrings: Handler<string[]> = (items) => console.log(items.join(', '));
 const handleOneNumber: Handler<number> = (item) => console.log(item);
 
-handleStrings(animals); 
+handleStrings(animals);
 handleOneNumber(25);
 //handleStrings(payouts); 
 

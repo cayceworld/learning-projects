@@ -9,14 +9,14 @@
 const input = ['a', 'b', 'c'] as const;
 const result = freezeStrings(input);
 // result: ['A', 'B', 'C']
-console.log(result); 
+console.log(result);
 
-function freezeStrings<T extends readonly ['a', 'b', 'c']> (array: T): string[]{
-    const result = []; 
-    
+function freezeStrings<T extends readonly ['a', 'b', 'c']>(array: T): string[] {
+    const result = [];
+
     array.forEach((element) => {
         result.push(element.toUpperCase());
     });
-    
-    return result; 
+
+    return result;
 }

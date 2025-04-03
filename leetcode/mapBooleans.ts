@@ -10,8 +10,8 @@ const flags = mapBooleans(["debug", "verbose"]);
 console.log(flags); // { debug: true, verbose: true }
 
 
-function mapBooleans <T extends string> (array: T[]): Record<T, boolean> {
-    const result = {} as Record<T, boolean>; 
-    array.forEach((element) => result[element] = true); 
-    return result; 
+function mapBooleans<T extends string>(array: T[]): Record<T, boolean> {
+    const result = {} as Record<T, boolean>;
+    array.forEach((element) => result[element] = true);
+    return result;
 }

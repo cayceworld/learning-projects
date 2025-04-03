@@ -9,6 +9,6 @@ const result = mergeObjects({name: "Alice"}, {age: 30});
 console.log(result.name, result.age)
 
 
-function mergeObjects<T, U> (objA: T, objB: U):T & U {
-    return {...objA, ...objB} 
+function mergeObjects<T, U>(objA: T, objB: U): T & U {
+    return {...objA, ...objB}
 }

@@ -9,25 +9,25 @@
 
 
 const livingThing = {
-    exist(){
+    exist() {
         console.log(`hi, i'm exist`);
     }
 };
 
-const animal = Object.create(livingThing); 
+const animal = Object.create(livingThing);
 
-const cat = Object.create(animal); 
+const cat = Object.create(animal);
 
-cat.exist(); 
+cat.exist();
 
-console.log(cat.hasOwnProperty('exist')); 
+console.log(cat.hasOwnProperty('exist'));
 
-console.log(animal.hasOwnProperty('exist')); 
+console.log(animal.hasOwnProperty('exist'));
 
-console.log(livingThing.hasOwnProperty('exist')); 
+console.log(livingThing.hasOwnProperty('exist'));
 
-delete cat.exist; 
-cat.exist(); 
+delete cat.exist;
+cat.exist();
 
-delete livingThing.exist; 
+delete livingThing.exist;
 cat.exist(); 

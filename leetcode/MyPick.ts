@@ -8,11 +8,11 @@
 // Example:
 type User = { id: number; name: string; age: number };
 type MyPick<T, K extends keyof T> = {
-    [P in K]: T[P]; 
-};  
+    [P in K]: T[P];
+};
 type A = MyPick<User, 'id' | 'name'>;
 // Result: { id: number; name: string }
 
-const A:A = {id: 21, name: 'Sara'} 
+const A: A = {id: 21, name: 'Sara'}
 
 

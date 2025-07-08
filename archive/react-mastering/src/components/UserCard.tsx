@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Add support for children in UserCard
 // Update your `UserCard` component so it can accept and render nested JSX content.
 // This content should be rendered *below* the current <p> element.

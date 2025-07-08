@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Track Document Visibility
 // Write a function component `PageVisibilityTracker` that:
 

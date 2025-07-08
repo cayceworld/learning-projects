@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Lifting State Up
 // Create a component `NameForm` that contains an input field.
 // When the user types, the input value should be lifted to the parent `App` component.

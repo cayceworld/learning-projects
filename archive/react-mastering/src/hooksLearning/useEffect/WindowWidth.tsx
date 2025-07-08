@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Track Window Width
 // Write a function component `WindowWidthTracker` that:
 

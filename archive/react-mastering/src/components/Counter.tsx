@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Counter Component with Props
 // Create a component `Counter` that:
 

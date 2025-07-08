@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Data Fetching with useEffect
 // Build a component that:
 // - Fetches a list of users from `https://jsonplaceholder.typicode.com/users`

@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Understand React Element Structure
 
 // 1. Create a simple component called <Demo> that takes one prop: `text: string`

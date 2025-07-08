@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Counter with Decrement
 // Create a component called `StepCounter` that:
 // - Uses state to keep track of a number (initial value: 10)

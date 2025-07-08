@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Character Counter
 // Write a component CharacterCounter that:
 // 1. Renders a textarea for user input. - DONE

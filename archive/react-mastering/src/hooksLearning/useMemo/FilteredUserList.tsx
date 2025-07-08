@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Filter and sort users
 // Write a component that:
 // 1. Takes a list of users (objects with `id`, `name`, `age`)

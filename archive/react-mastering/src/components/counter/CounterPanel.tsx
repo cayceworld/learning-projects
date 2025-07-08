@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Lifting State Up
 // Create a parent component <CounterPanel> that contains two child components:
 // 1. <Display /> — shows the current count

@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Character Frequency Counter
 // Write a component `CharFrequencyCounter` that:
 //

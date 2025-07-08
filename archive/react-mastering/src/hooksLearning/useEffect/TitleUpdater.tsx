@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Title Updater
 // Write a function component `TitleUpdater` that:
 

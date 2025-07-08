@@ -1,3 +1,4 @@
+import React from "react";
 // Task: User Profile Component with JSX
 
 // Create a React functional component named `UserProfile`.

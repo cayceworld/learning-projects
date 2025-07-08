@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Add a Function Prop to Existing Greeting Component
 // Update your existing `Greeting` component to:
 

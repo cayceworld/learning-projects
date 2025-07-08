@@ -1,3 +1,4 @@
+import React from "react";
 // Task: Conditional Rendering - WelcomePanel Component
 // Write a functional React component `WelcomePanel` that:
 

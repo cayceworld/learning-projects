@@ -1,3 +1,4 @@
+import React from "react";
 // Task: useState Counter
 // Write a functional component `Counter` that:
 

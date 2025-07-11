@@ -12,7 +12,20 @@
 // <UserForm />
 
 
+import {useState} from "react";
 
-export default function UserForm (){
+export default function UserForm() {
+  const [name, setName] = useState('');
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    console.log('Submitted:', name)
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="text" value={name} onChange={(e) => setName(e.target.value)}/>
+      <button type="submit" disabled={!name.trim()}>submit</button>
+    </form>
+  )
 }

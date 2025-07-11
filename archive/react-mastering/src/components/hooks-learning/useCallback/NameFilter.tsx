@@ -6,7 +6,7 @@
 // 3. Filters names to only those that include the search term (case-insensitive).
 // 4. Renders an input for the search term and a list of filtered names.
 
-import React, {useCallback, useState} from 'react';
+import {useCallback, useState} from 'react';
 
 type User = {
   id: number,

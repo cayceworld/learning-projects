@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext} from "react";
 // Task: Data Fetching with useEffect
 // Build a component that:
 // - Fetches a list of users from `https://jsonplaceholder.typicode.com/users`
@@ -6,6 +6,7 @@ import React from "react";
 // - Then renders a list of user names
 
 import { useEffect, useState } from "react";
+import {ThemeContext} from "../useContext/ThemeContext";
 
 // Notes:
 // - Use useState to store users

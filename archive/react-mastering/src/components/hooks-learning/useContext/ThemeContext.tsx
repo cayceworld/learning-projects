@@ -36,5 +36,9 @@ export const ThemeContext = React.createContext<ThemeContextValue>({
 export default function ThemeButton() {
   const {theme, toggleTheme} = useContext(ThemeContext);
 
-  return <button onClick={toggleTheme}>{theme === 'white' ? 'grey' : 'white'}</button>
+  return (
+    <button onClick={toggleTheme} style={{position: 'absolute', left: '0'}}>
+      {theme === 'white' ? 'grey' : 'white'}
+    </button>
+  )
 }

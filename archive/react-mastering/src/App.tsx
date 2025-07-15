@@ -1,6 +1,7 @@
 import "./styles.css";
 import ThemeButton, {ThemeContext} from "./components/hooks-learning/useContext/ThemeContext";
 import {useContext} from "react";
+import UserPanel from "./components/hooks-learning/useContext/UserContext";
 
 
 export default function App() {
@@ -8,9 +9,11 @@ export default function App() {
 
   return (
     <div className="App" style={{background: `${theme}`}}>
+      <ThemeButton/>
       <h1>Hello CodeSandbox</h1>
       <h2>Start editing to see some magic happen!!</h2>
-      <ThemeButton/>
+
+      <UserPanel/>
     </div>
   )
 }

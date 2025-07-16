@@ -18,16 +18,23 @@
 // - ThemedButton updates immediately without passing theme as prop
 
 import React, {useContext} from "react";
+import {Role, UserContext} from "./UserContext";
 
 
 interface ThemeContextValue {
-  theme: string;
+  theme: Theme;
   toggleTheme: () => void;
 }
 
+export enum Theme {
+  WHITE = 'white',
+  GREY = 'grey'
+}
+
 export const ThemeContext = React.createContext<ThemeContextValue>({
-    theme: 'light',
+    theme: Theme.WHITE,
     toggleTheme: () => {
+      throw new Error("Context not provided")
     },
   })
 ;
@@ -35,10 +42,14 @@ export const ThemeContext = React.createContext<ThemeContextValue>({
 
 export default function ThemeButton() {
   const {theme, toggleTheme} = useContext(ThemeContext);
+  const {user} = useContext(UserContext);
 
   return (
-    <button onClick={toggleTheme} style={{position: 'absolute', left: '0'}}>
-      {theme === 'white' ? 'grey' : 'white'}
-    </button>
-  )
+    <div style={{position: 'absolute', left: '0', display: "flex", gap: '10px'}}>
+      {user.role !== Role.ADMIN && <p>Admins only:</p>}
+      <button onClick={toggleTheme} aria-disabled={user.role !== Role.ADMIN} disabled={user.role !== Role.ADMIN}>
+        {theme === Theme.WHITE ? Theme.GREY : Theme.WHITE}
+      </button>
+    </div>)
+
 }

@@ -1,31 +1,32 @@
 import React, {useState} from "react";
 import ReactDOM from "react-dom/client";
-import {ThemeContext} from "./components/hooks-learning/useContext/ThemeContext";
+import {Theme, ThemeContext} from "./components/hooks-learning/useContext/ThemeContext";
 import App from "./App";
-import {User, UserContext} from "./components/hooks-learning/useContext/UserContext";
+import {LoginArgs, Role, User, UserContext} from "./components/hooks-learning/useContext/UserContext";
 
 const rootElement = document.getElementById("root")!;
 const root = ReactDOM.createRoot(rootElement);
 
-
 function Root() {
-  const [theme, setTheme] = useState<'white' | 'grey'>('white');
+  const [theme, setTheme] = useState<Theme>(Theme.WHITE);
 
   function toggleTheme() {
-    setTheme(prev => prev === 'white' ? 'grey' : 'white');
+    setTheme(prev => prev === Theme.WHITE ? Theme.GREY : Theme.WHITE);
   }
 
   const themeContextValue = {theme, toggleTheme};
 
-  const [user, setUser] = useState<User>({name: '', isLoggedIn: false});
+  const [user, setUser] = useState<User>({name: '', isLoggedIn: false, role: Role.USER});
   console.log(user);
 
-  function login(name: string) {
-    setUser({name, isLoggedIn: true});
+  function login({name, role}: LoginArgs) {
+    setUser({name, isLoggedIn: true, role});
   }
 
   function logout() {
-    setUser({name: '', isLoggedIn: false})
+    setUser({
+      name: '', isLoggedIn: false, role: Role.USER
+    })
   }
 
   const userContextValue = {user, login, logout}

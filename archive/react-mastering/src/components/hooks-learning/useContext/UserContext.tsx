@@ -36,11 +36,11 @@ export default function UserPanel() {
 
   return user.isLoggedIn
     ?
-    (<div>
+    (<div style={{position:'absolute', right:'0', top:'0'}}>
       <p>Hello, {user.name}</p>
       <button onClick={() => logout()}>Logout</button>
     </div>)
-    : (<div>
+    : (<div style={{position:'absolute', right:'0', top:'0'}}>
       <input type="text" onChange={(e) => setName(e.target.value)} value={name}/>
       <button disabled={!name.trim()} onClick={handleLogin}>
         Login

@@ -2,6 +2,9 @@ import "./styles.css";
 import ThemeButton, {ThemeContext} from "./components/hooks-learning/useContext/ThemeContext";
 import {useContext} from "react";
 import UserPanel from "./components/hooks-learning/useContext/UserContext";
+import LanguageSwitcher, {
+  WelcomeMessage
+} from "./components/hooks-learning/useContext/LanguageContext";
 
 
 export default function App() {
@@ -14,6 +17,8 @@ export default function App() {
       <h2>Start editing to see some magic happen!!</h2>
 
       <UserPanel/>
+      <LanguageSwitcher/>
+      <WelcomeMessage/>
     </div>
   )
 }

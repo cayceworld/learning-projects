@@ -22,9 +22,7 @@ export default function LanguageSwitcher() {
   const {language, switchLanguage} = useContext(LanguageContext);
 
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    if (e.target.value === Language.UA || e.target.value === Language.PL || e.target.value === Language.EN) {
-      switchLanguage(e.target.value);
-    }
+    switchLanguage(e.target.value as Language);
   }
 
   return (

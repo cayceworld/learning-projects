@@ -9,10 +9,17 @@ const rootElement = document.getElementById("root")!;
 const root = ReactDOM.createRoot(rootElement);
 
 function Root() {
-  const [theme, setTheme] = useState<Theme>(Theme.WHITE);
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = localStorage.getItem('theme') as Theme | null;
+    return saved ?? Theme.WHITE;
+  });
 
   function toggleTheme() {
-    setTheme(prev => prev === Theme.WHITE ? Theme.GREY : Theme.WHITE);
+    setTheme((prev) => {
+      const next = prev === Theme.WHITE ? Theme.GREY : Theme.WHITE
+      localStorage.setItem('theme', next)
+      return next;
+    });
   }
 
   const themeContextValue = {theme, toggleTheme};
@@ -33,10 +40,17 @@ function Root() {
   const userContextValue = {user, login, logout}
 
 
-  const [language, setLanguage] = useState(Language.UA)
+  const [language, setLanguage] = useState(() => {
+    const saved = localStorage.getItem('language') as Language | null;
+    return saved ?? Language.UA;
+  })
 
   function switchLanguage(lang: Language) {
-    setLanguage(lang)
+    setLanguage(() => {
+      localStorage.setItem('language', lang);
+      return lang
+    })
+
   }
 
   const languageContextValue = {language, switchLanguage}

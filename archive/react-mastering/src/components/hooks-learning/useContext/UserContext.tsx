@@ -107,7 +107,7 @@ type SelectRoleProps = {
 function SelectRole({role, handleRole}: SelectRoleProps) {
 
   return (
-    <select value={role ?? ''} onChange={(e) => handleRole(e)}>
+    <select aria-label='Select user Role' value={role ?? ''} onChange={(e) => handleRole(e)}>
       <option value=''>roles</option>
       <option value={Role.ADMIN}>admin</option>
       <option value={Role.USER}>user</option>

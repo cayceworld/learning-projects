@@ -9,6 +9,8 @@ function userReducer(state: User, action: userActions): User {
       return {name: action.payload.name, isLoggedIn: true, role: action.payload.role};
     case 'LOGOUT':
       return {name: '', isLoggedIn: false, role: Role.USER};
+    case 'UPDATE_ROLE':
+      return {...state, role: action.payload.role}
     default:
       return state;
   }
@@ -48,7 +50,11 @@ export default function Providers({children}: { children: React.ReactNode }) {
     dispatch({type: 'LOGOUT'})
   }
 
-  const userContextValue = {user, login, logout}
+  function updateRole(role: Role) {
+    dispatch({type: 'UPDATE_ROLE', payload: {role}})
+  }
+
+  const userContextValue = {user, login, logout, updateRole}
 
 
   const [language, setLanguage] = useState<Language>(() => {

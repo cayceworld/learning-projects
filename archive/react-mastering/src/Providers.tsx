@@ -3,6 +3,17 @@ import {Theme, ThemeContext} from "./components/hooks-learning/useContext/ThemeC
 import {LoginArgs, Role, User, userActions, UserContext} from "./components/hooks-learning/useContext/UserContext";
 import {Language, LanguageContext} from "./components/hooks-learning/useContext/LanguageContext";
 
+function userReducer(state: User, action: userActions): User {
+  switch (action.type) {
+    case 'LOGIN':
+      return {name: action.payload.name, isLoggedIn: true, role: action.payload.role};
+    case 'LOGOUT':
+      return {name: '', isLoggedIn: false, role: Role.USER};
+    default:
+      return state;
+  }
+}
+
 
 export default function Providers({children}: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -24,18 +35,7 @@ export default function Providers({children}: { children: React.ReactNode }) {
   const [user, dispatch] = useReducer(userReducer, {name: '', isLoggedIn: false, role: Role.USER});
 
 
-  function userReducer(state: User, action: userActions): User {
-    switch (action.type) {
-      case 'LOGIN':
-        return {name: action.payload.name, isLoggedIn: true, role: action.payload.role};
-      case 'LOGOUT':
-        return {name: '', isLoggedIn: false, role: Role.USER}
-      default:
-        return state;
-    }
-  }
-
-  function login({name, role}: LoginArgs) {
+   function login({name, role}: LoginArgs) {
     dispatch({
       type: 'LOGIN',
       payload: {

@@ -35,11 +35,11 @@ export default function Providers({children}: { children: React.ReactNode }) {
   const [user, dispatch] = useReducer(userReducer, {name: '', isLoggedIn: false, role: Role.USER});
 
 
-   function login({name, role}: LoginArgs) {
+  function login({name, role}: LoginArgs) {
     dispatch({
       type: 'LOGIN',
       payload: {
-        name, isLoggedIn: true, role
+        name, role
       }
     })
   }

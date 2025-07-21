@@ -5,6 +5,7 @@ import UserPanel from "./components/hooks-learning/useContext/UserContext";
 import LanguageSwitcher, {
   WelcomeMessage
 } from "./components/hooks-learning/useContext/LanguageContext";
+import CounterReducer from "./components/hooks-learning/useReducer/Counter";
 
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
       <UserPanel/>
       <LanguageSwitcher/>
       <WelcomeMessage/>
+      <CounterReducer/>
     </div>
   )
 }

@@ -20,7 +20,6 @@ export default function App() {
       <UserPanel/>
       <LanguageSwitcher/>
       <WelcomeMessage/>
-      <CounterReducer/>
     </div>
   )
 }

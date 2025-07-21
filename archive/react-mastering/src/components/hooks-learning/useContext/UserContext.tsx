@@ -1,5 +1,6 @@
 import React, {useContext, useState} from "react";
 
+export type userActions = { type: 'LOGIN'; payload: User } | { type: 'LOGOUT' };
 
 export interface User {
   name: string,

@@ -1,7 +1,21 @@
-import React, {useState} from "react";
+import React, {useReducer, useState} from "react";
 import {Theme, ThemeContext} from "./components/hooks-learning/useContext/ThemeContext";
-import {LoginArgs, Role, User, UserContext} from "./components/hooks-learning/useContext/UserContext";
+import {LoginArgs, Role, User, userActions, UserContext} from "./components/hooks-learning/useContext/UserContext";
 import {Language, LanguageContext} from "./components/hooks-learning/useContext/LanguageContext";
+
+function userReducer(state: User, action: userActions): User {
+  switch (action.type) {
+    case 'LOGIN':
+      return {name: action.payload.name, isLoggedIn: true, role: action.payload.role};
+    case 'LOGOUT':
+      return {name: '', isLoggedIn: false, role: Role.USER};
+    case 'UPDATE_ROLE':
+      return {...state, role: action.payload.role}
+    default:
+      return state;
+  }
+}
+
 
 export default function Providers({children}: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -20,19 +34,27 @@ export default function Providers({children}: { children: React.ReactNode }) {
   const themeContextValue = {theme, toggleTheme};
 
 
-  const [user, setUser] = useState<User>({name: '', isLoggedIn: false, role: Role.USER});
+  const [user, dispatch] = useReducer(userReducer, {name: '', isLoggedIn: false, role: Role.USER});
+
 
   function login({name, role}: LoginArgs) {
-    setUser({name, isLoggedIn: true, role});
-  }
-
-  function logout() {
-    setUser({
-      name: '', isLoggedIn: false, role: Role.USER
+    dispatch({
+      type: 'LOGIN',
+      payload: {
+        name, role
+      }
     })
   }
 
-  const userContextValue = {user, login, logout}
+  function logout() {
+    dispatch({type: 'LOGOUT'})
+  }
+
+  function updateRole(role: Role) {
+    dispatch({type: 'UPDATE_ROLE', payload: {role}})
+  }
+
+  const userContextValue = {user, login, logout, updateRole}
 
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -45,7 +67,6 @@ export default function Providers({children}: { children: React.ReactNode }) {
       localStorage.setItem('language', lang);
       return lang
     })
-
   }
 
   const languageContextValue = {language, switchLanguage}

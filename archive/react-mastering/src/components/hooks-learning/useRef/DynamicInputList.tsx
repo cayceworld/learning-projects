@@ -15,7 +15,7 @@
 // - Clicking "Add field" adds another input at the end and focuses it.
 
 
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 
 export default function DynamicInputList() {
 
@@ -31,19 +31,28 @@ export default function DynamicInputList() {
     });
   }
 
-
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>, index: number) {
     const next = fieldsRefs.current[index + 1];
-    // const last = fieldsRefs.current.length - 1 === index;
-    const last = true;
-    console.log(last)
+    const last = (fieldsRefs.current.length - 1) === index;
 
-    if (e.key === 'Enter' && next && !last) {
+    if (e.key === 'Enter') {
       e.preventDefault();
-      next.focus();
-    } else if (last) buttonRef.current?.focus();
+      if (next && !last) {
+        next.focus();
+      } else if (last) {
+        buttonRef.current?.focus()
+      }
+    }
   }
 
+  function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+    setFields((prev) => [...prev, ''])
+  }
+
+  useEffect(() => {
+    const lastField = fieldsRefs.current[fieldsRefs.current.length - 1];
+    if (lastField) lastField.focus();
+  }, [fields])
 
   return (
     <form>
@@ -51,7 +60,7 @@ export default function DynamicInputList() {
         <input value={fields[index]} ref={(el) => fieldsRefs.current[index] = el} key={index}
                onChange={(e) => handleChange(e, index)} onKeyDown={(e) => handleKeyDown(e, index)}
         />)}
-      <button ref={buttonRef}>Add field</button>
+      <button ref={buttonRef} type='button' onClick={handleClick}>Add field</button>
     </form>
   )
 }

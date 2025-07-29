@@ -5,12 +5,12 @@ function formatTime(seconds: number) {
   const minutes = Math.floor((seconds % 3600) / 60);
   const secs = seconds % 60;
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-};
+}
 
 const TIME_LIMIT = 86400; //one day
 
 export default function Stopwatch() {
-  const [elapsed, setElapsed] = useState(55);
+  const [elapsed, setElapsed] = useState(0);
   const id = useRef<number | null>(null);
 
   function start() {

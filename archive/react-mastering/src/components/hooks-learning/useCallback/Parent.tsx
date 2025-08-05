@@ -1,11 +1,11 @@
-import React, {useState} from "react";
+import React, {useCallback, useState} from "react";
 
 export default function Parent() {
   const [count, setCount] = useState<number>(0);
 
-  function handleClick() {
+  const handleClick = useCallback(() => {
     setCount((prev) => prev + 1)
-  }
+  }, [])
 
   return (
     <>
@@ -19,8 +19,8 @@ interface ChildProps {
   onClick: () => void;
 }
 
-function Child({onClick}: ChildProps) {
+const Child = React.memo(function Child({onClick}: ChildProps) {
   return (
     <button onClick={onClick}>click</button>
   )
-}
+})

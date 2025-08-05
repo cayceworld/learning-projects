@@ -1,14 +1,14 @@
-import {useCallback, useRef} from "react";
+import {useRef} from "react";
 
+export function useDebouncedCallback(fn: () => void, delay: number): () => void {
+  const timeId = useRef<number | null>(null);
 
-export function useDebouncedCallback(fn: (arg: string) => void, delay: number): (arg: string) => void {
-  const timeoutId = useRef<number | null>(null);
-
-  return useCallback((arg:string) => {
-    if (timeoutId.current) clearTimeout(timeoutId.current);
-
-    timeoutId.current = window.setTimeout(() => {
-      fn(arg);
-    }, delay)
-  }, [fn, delay])
+  return () => {
+    if (timeId.current) {
+      window.clearTimeout(timeId.current);
+    }
+    timeId.current = window.setTimeout(() => {
+      fn()
+    }, delay);
+  }
 }

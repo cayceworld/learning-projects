@@ -1,3 +1,10 @@
+// Task 1: Stable Callback with Memoized Child
+// Create a component <Parent> that:
+//  - Has a state `count`
+//  - Renders a memoized <Child> that accepts an `onClick` prop
+//  - Without `useCallback`, clicking a button in Parent should cause Child to re-render
+//  - With `useCallback`, Child should stop re-rendering unless needed
+
 import React, {useCallback, useState} from "react";
 
 export default function Parent() {

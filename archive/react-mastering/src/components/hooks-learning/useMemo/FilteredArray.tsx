@@ -32,7 +32,8 @@ export default function FilteredArray() {
         <h5>Add number</h5>
         <input type="number" value={newNumber} onChange={(e) => setNewNumber(e.target.value)}/>
         <button onClick={() => setNumbers((prev) => {
-          if (Number(newNumber)) {
+          const num = Number(newNumber)
+          if (!Number.isNaN(num)) {
             setNewNumber('');
             return [...prev, Number(newNumber)]
           }

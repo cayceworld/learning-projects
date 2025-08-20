@@ -1,7 +1,7 @@
 const fetchUser = require('./fetchUser');
 
 test('fetch user with resolved promise', async () => {
-    expect(await fetchUser(1)).toEqual({name: 'Vlad', age: 27})
+    await expect(fetchUser(1)).resolves.toEqual({name: 'Vlad', age: 27})
 })
 
 test('fetch user with rejected promise', async () => {

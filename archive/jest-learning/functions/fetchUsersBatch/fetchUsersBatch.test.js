@@ -1,6 +1,7 @@
 const fetchUsersBatch = require('./fetchUsersBatch');
 
-test('test of fetchUsersBatch function with fulfilled results', async () => {
+// Verify that existing user IDs return fulfilled result with propper structure
+test('fetchUsersBatch returns fulfilled result for existing IDs', async () => {
     const users = await fetchUsersBatch([1, 2, 3, 4]);
 
     for (const user of users) {
@@ -16,7 +17,8 @@ test('test of fetchUsersBatch function with fulfilled results', async () => {
     }
 })
 
-test('test of fetchUsersBatch fn with rejected results', async () => {
+// Verify that missing user IDs return rejected result with error message
+test('fetchUsersBatch returns rejected result for missing IDs', async () => {
     const users = await fetchUsersBatch([6, 8, 9]);
 
     for (const user of users) {

@@ -1,3 +1,5 @@
+This repo is actually not maintained!
+
 # ConversAI
 
 This is a web chat for group conversations with AI.

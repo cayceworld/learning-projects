@@ -60,6 +60,8 @@ console.log(formatDistanceToNow(new Date(new Date() - 60 * 1000))); // '1 minute
 console.log(formatDistanceToNow(new Date(new Date() - 31 * 60 * 1000))); // '31 minutes'
 console.log(formatDistanceToNow(new Date(new Date() - 77 * 60 * 1000))); // 'about 1 hour'
 
-console.log(formatDistanceToNow(new Date(2025, 6, 28, 9, 7, 32))); // '28.06.2025 09:07:32'
+// Expected: "22.07.2012 08:07:06" Received: "22.08.2012 08:07:06"
+
+console.log(formatDistanceToNow(new Date(2012, 7, 22, 8, 7, 6))); // '28.06.2025 09:07:32'
 console.log(formatDistanceToNow(null)); // 'Date is unknown'
 console.log(formatDistanceToNow()); // 'Date is unknown'

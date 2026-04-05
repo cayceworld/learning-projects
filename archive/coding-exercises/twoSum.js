@@ -9,8 +9,8 @@ function twoSum(arr, target) {
     }
 }
 
-// console.log(twoSum([2, 7, 11, 15], 9))  // [0, 1]
-// console.log(twoSum([3, 2, 4], 6))     // [1, 2]
+console.log(twoSum([2, 7, 11, 15], 9))
+console.log(twoSum([3, 2, 4], 6))
 
 
 function twoSumHashMap(arr, target) {
@@ -19,16 +19,19 @@ function twoSumHashMap(arr, target) {
     for (let i = 0; i < arr.length; i++) {
         map.set(arr[i], i);
     }
+    const result = [];
 
     for (let i = 0; i < arr.length; i++) {
         let secondNum = target - arr[i];
-        if (map.get(secondNum)) {
-            return [i, map.get(secondNum)];
-
+        if (map.has(secondNum) && map.get(secondNum) !== i) {
+            result.push(i, map.get(secondNum));
+            break;
         }
     }
 
+    if (result.length) return result;
+    else return `provided array elements can't be added to hac ${target} as a result`
 }
 
-// console.log(twoSumHashMap([2, 7, 11, 15], 9));
-console.log(twoSumHashMap([3, 2, 4], 9));
+console.log(twoSumHashMap([2, 7, 11, 15], 9));
+console.log(twoSumHashMap([3, 2, 4], 6));

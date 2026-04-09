@@ -5,11 +5,12 @@ function groupBy<T, K>(arr: T[], getKey: (item: T) => K): Map<K, T[]> {
 
     for (const item of arr) {
         const key = getKey(item);
+        const group = resutl.get(key);
 
-        if (resutl.has(key)) {
-            resutl.set(key, [...resutl.get(key), item])
+        if (group) {
+            group.push(item);
         } else {
-            resutl.set(key, [item])
+            resutl.set(key, [item]);
         }
     }
 

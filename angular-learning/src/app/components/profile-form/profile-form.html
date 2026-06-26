@@ -6,6 +6,7 @@
       @if (form.value.name) {
         <h3>Hello, {{ form.value.name }}</h3>
       }
+      <p *appUnless="Boolean(form.value.name)">Please enter your name</p>
     </div>
 
     <pre>{{ form.value | json }}</pre>

@@ -1,7 +1,7 @@
 <div>
   <form [formGroup]="form">
     <div>
-      <label>Name:</label>
+      <label appHighlight>Name:</label>
       <input formControlName="name" />
       @if (form.value.name) {
         <h3>Hello, {{ form.value.name }}</h3>

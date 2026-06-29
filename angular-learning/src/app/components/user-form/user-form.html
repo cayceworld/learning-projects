@@ -1,0 +1,9 @@
+<form [formGroup]="signupForm">
+  <label>Provide your name:</label>
+  <input formControlName="username" />
+  <label>Provide your age:</label>
+  <input formControlName="age" />
+
+  <pre>{{ signupForm.value | json }}</pre>
+
+</form>

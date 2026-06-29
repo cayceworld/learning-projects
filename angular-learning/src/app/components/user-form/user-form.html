@@ -1,9 +1,16 @@
-<form [formGroup]="signupForm">
-  <label>Provide your name:</label>
-  <input formControlName="username" />
-  <label>Provide your age:</label>
-  <input formControlName="age" />
+<form [formGroup]="signupForm" class="form-box">
+  <div>
+    <label>Provide your name:</label>
+    <input formControlName="username" placeholder="Username" />
+  </div>
+  <div>
+    <label>Provide your age:</label>
+    <input formControlName="age" />
+  </div>
 
-  <pre>{{ signupForm.value | json }}</pre>
+  <!--  <pre>{{ signupForm.value | json }}</pre>-->
+
+  <button type="button" [disabled]="signupForm.invalid">submit</button>
+  <button (click)="logFields()" type="button">log field values</button>
 
 </form>

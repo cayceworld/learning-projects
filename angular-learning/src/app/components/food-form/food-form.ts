@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgModel } from '@angular/forms';
 
 // template driven form
 @Component({
@@ -10,4 +10,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class FoodForm {
   favoriteFood: string = '';
+
+  logFood(value: NgModel):void{
+    console.log(value.value);
+  }
+
 }

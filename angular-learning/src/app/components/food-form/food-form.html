@@ -1,8 +1,8 @@
-<form>
+<form #foodForm="ngForm" (ngSubmit)="logFood(favoriteFood)">
   <label>Favorite food:</label>
-  <input type="text" [(ngModel)]="favoriteFood" [ngModelOptions]="{ standalone: true }">
-  @if (favoriteFood) {
-    <p> Yum, you love {{ favoriteFood }}</p>
+  <input ngModel name="favoriteFood" #favoriteFood="ngModel" required>
+  @if (favoriteFood.touched && favoriteFood.invalid) {
+    <p> Please tell us your favorite food!</p>
   }
-
+  <button type="submit" [disabled]="foodForm.invalid">Submit</button>
 </form>

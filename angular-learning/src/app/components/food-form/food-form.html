@@ -1,0 +1,8 @@
+<form>
+  <label>Favorite food:</label>
+  <input type="text" [(ngModel)]="favoriteFood" [ngModelOptions]="{ standalone: true }">
+  @if (favoriteFood) {
+    <p> Yum, you love {{ favoriteFood }}</p>
+  }
+
+</form>

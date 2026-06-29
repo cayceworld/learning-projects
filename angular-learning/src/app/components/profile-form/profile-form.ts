@@ -9,6 +9,7 @@ const nicknameDataBase:string[] = ['egorik', 'dimonchik', 'dashulik', 'preseller
 @Component({
   selector: 'app-profile-form',
   imports: [ReactiveFormsModule, JsonPipe, FormsModule, Unless, Highlight],
+  hostDirectives: [Highlight],
   templateUrl: './profile-form.html',
   styleUrl: './profile-form.css',
 })

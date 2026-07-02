@@ -1,0 +1,8 @@
+input.ng-touched.ng-invalid {
+  border: 2px solid #c0392b;
+  background-color: #fdecea;
+}
+
+input.ng-valid.ng-touched {
+  border: 2px solid #27ae60;
+}

@@ -2,10 +2,20 @@ import { Component, inject } from '@angular/core';
 import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JsonPipe, SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { GroceryValidator } from '../../validators/grocery.validator';
+import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
+import { ItemCountPipe } from '../../pipes/item-count-pipe';
 
 @Component({
   selector: 'app-grocery-order-form',
-  imports: [ReactiveFormsModule, JsonPipe, TitleCasePipe, SlicePipe, UpperCasePipe],
+  imports: [
+    ReactiveFormsModule,
+    JsonPipe,
+    TitleCasePipe,
+    SlicePipe,
+    UpperCasePipe,
+    UnitLabelPipe,
+    ItemCountPipe,
+  ],
   templateUrl: './grocery-order-form.html',
   styleUrl: './grocery-order-form.css',
 })
@@ -18,7 +28,7 @@ export class GroceryOrderForm {
       [
         this.fb.group({
           product: ['', [Validators.required, GroceryValidator('tobacco')]],
-          quantity: ['', Validators.min(1)],
+          quantity: ['', [Validators.required, Validators.min(1)]],
         }),
       ],
       Validators.required,
@@ -36,7 +46,7 @@ export class GroceryOrderForm {
   protected addItem() {
     const item = this.fb.group({
       product: ['', [Validators.required, GroceryValidator('tobacco')]],
-      quantity: ['', Validators.min(1)],
+      quantity: ['', [Validators.required, Validators.min(1)]],
     });
 
     this.items.push(item);

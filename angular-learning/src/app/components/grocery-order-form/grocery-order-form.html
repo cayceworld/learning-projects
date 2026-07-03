@@ -19,5 +19,14 @@
   <button type="button" [disabled]="order.invalid">Place order</button>
   <p>Order for {{ order.value.customer | titlecase }}</p>
   <p>{{ order.value.customer | slice:0:3 | uppercase }}</p>
+  @if (order.valid) {
+    <p>Items list:</p>
+    @for (item of items.controls; track item; let i = $index) {
+      <p> {{ item.value.product | titlecase }}: {{ item.value.quantity | unitLabel:"kg" }}</p>
+    }
+  }
+
+  <p>{{ items.controls | itemCount }}</p>
+
 
 </form>

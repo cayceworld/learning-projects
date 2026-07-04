@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { JsonPipe, SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { GroceryValidator } from '../../validators/grocery.validator';
 import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
 import { ItemCountPipe } from '../../pipes/item-count-pipe';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-grocery-order-form',
   imports: [
     ReactiveFormsModule,
-    JsonPipe,
     TitleCasePipe,
     SlicePipe,
     UpperCasePipe,
@@ -34,6 +35,13 @@ export class GroceryOrderForm {
       Validators.required,
     ),
   });
+
+  constructor() {
+    this.order
+      .get('customer')
+      ?.valueChanges.pipe(debounceTime(500), distinctUntilChanged(), takeUntilDestroyed())
+      ?.subscribe((value) => console.log('Customer:', value));
+  }
 
   protected get items(): FormArray {
     return this.order.get('items') as FormArray;

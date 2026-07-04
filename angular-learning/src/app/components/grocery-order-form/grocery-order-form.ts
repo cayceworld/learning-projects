@@ -1,11 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { GroceryValidator } from '../../validators/grocery.validator';
 import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
 import { ItemCountPipe } from '../../pipes/item-count-pipe';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-grocery-order-form',
@@ -36,11 +36,15 @@ export class GroceryOrderForm {
     ),
   });
 
+  customerValue = toSignal(
+    this.order.get('customer')!.valueChanges.pipe(debounceTime(500), distinctUntilChanged()),
+    { initialValue: 'John' },
+  );
+
   constructor() {
-    this.order
-      .get('customer')
-      ?.valueChanges.pipe(debounceTime(500), distinctUntilChanged(), takeUntilDestroyed())
-      ?.subscribe((value) => console.log('Customer:', value));
+    effect(() => {
+      console.log('New customer:', this.customerValue());
+    });
   }
 
   protected get items(): FormArray {

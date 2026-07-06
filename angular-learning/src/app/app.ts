@@ -14,4 +14,10 @@ export class App {
   protected readonly appTitle = appTitle;
   protected readonly appTagline = appTagline;
   protected readonly footerText = footerText;
+
+  protected showFooter = signal<boolean>(true);
+
+  protected getMessage(message: string) {
+    console.log(message);
+  }
 }

@@ -36,7 +36,11 @@
     </div>
   </main>
 
-  <app-footer [text]="footerText"></app-footer>
+  <button (click)="showFooter.set(!showFooter())"> Toggle footer</button>
+
+  @if (showFooter()) {
+    <app-footer [text]="footerText" (message)="getMessage($event)"></app-footer>
+  }
 </div>
 
 

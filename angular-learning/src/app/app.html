@@ -1,17 +1,42 @@
 <style>
+  body {
+    height: 100%;
+  }
+
   main {
     display: flex;
     justify-content: center;
 
   }
 
+  header {
+    text-align: center;
+    border: 1px solid black;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+
 </style>
 
-<main class="main">
-  <div class="content">
-    <!--    Here we go again-->
-    <app-grocery-order-form></app-grocery-order-form>
-  </div>
-</main>
+<div class="container">
+  <header>
+    <h1>{{ appTitle }}</h1>
+    <p>{{ appTagline }}</p>
+  </header>
+
+  <main class="main">
+    <div class="content">
+      <!--    Here we go again-->
+      <app-grocery-order-form></app-grocery-order-form>
+    </div>
+  </main>
+
+  <app-footer [text]="footerText"></app-footer>
+</div>
 
 

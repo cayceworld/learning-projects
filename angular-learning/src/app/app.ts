@@ -1,12 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { GroceryOrderForm } from './components/grocery-order-form/grocery-order-form';
+import { appTagline, appTitle, footerText } from './header-vars';
+import { Footer } from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [GroceryOrderForm],
+  imports: [GroceryOrderForm, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('angular-forms-playground');
+  protected readonly appTitle = appTitle;
+  protected readonly appTagline = appTagline;
+  protected readonly footerText = footerText;
 }

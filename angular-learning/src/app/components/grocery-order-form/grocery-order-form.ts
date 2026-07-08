@@ -5,7 +5,7 @@ import { GroceryValidator } from '../../validators/grocery.validator';
 import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
 import { ItemCountPipe } from '../../pipes/item-count-pipe';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-grocery-order-form',

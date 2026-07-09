@@ -1,10 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { Unless } from '../../directives/unless';
 import { Highlight } from '../../directives/highlight';
-
-const nicknameDataBase:string[] = ['egorik', 'dimonchik', 'dashulik', 'preseller'];
+import { Nickname } from '../../services/nickname';
 
 @Component({
   selector: 'app-profile-form',
@@ -14,16 +13,17 @@ const nicknameDataBase:string[] = ['egorik', 'dimonchik', 'dashulik', 'preseller
   styleUrl: './profile-form.css',
 })
 export class ProfileForm {
-  private fb: FormBuilder = new FormBuilder();
-  nickname = '';
+  private fb = inject(FormBuilder);
+  private nc = inject(Nickname);
+
+  nickname = this.nc.nickname;
 
   form = this.fb.group({
     name: ['', Validators.required],
   });
 
   pickRandom() {
-    const randomIndex = Math.floor(Math.random() * nicknameDataBase.length);
-    this.nickname = nicknameDataBase[randomIndex];
+    this.nc.pickRandom();
   }
 
   protected readonly Boolean = Boolean;

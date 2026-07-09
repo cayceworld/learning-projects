@@ -6,6 +6,7 @@ import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
 import { ItemCountPipe } from '../../pipes/item-count-pipe';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Grocery } from '../../services/grocery';
 
 @Component({
   selector: 'app-grocery-order-form',
@@ -21,22 +22,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
   styleUrl: './grocery-order-form.css',
 })
 export class GroceryOrderForm {
-  private fb = inject(FormBuilder);
+  protected gr = inject(Grocery);
+  protected order = this.gr.order;
+  protected items = this.gr.items;
 
-  protected order = this.fb.group({
-    customer: ['John', Validators.required],
-    items: this.fb.array(
-      [
-        this.fb.group({
-          product: ['', [Validators.required, GroceryValidator('tobacco')]],
-          quantity: ['', [Validators.required, Validators.min(1)]],
-        }),
-      ],
-      Validators.required,
-    ),
-  });
-
-  customerValue = toSignal(
+  protected customerValue = toSignal(
     this.order.get('customer')!.valueChanges.pipe(debounceTime(500), distinctUntilChanged()),
     { initialValue: 'John' },
   );
@@ -47,20 +37,11 @@ export class GroceryOrderForm {
     });
   }
 
-  protected get items(): FormArray {
-    return this.order.get('items') as FormArray;
+  protected remove(i: number): void {
+    this.gr.removeItem(i);
   }
 
-  protected removeItem(i: number): void {
-    this.items.removeAt(i);
-  }
-
-  protected addItem() {
-    const item = this.fb.group({
-      product: ['', [Validators.required, GroceryValidator('tobacco')]],
-      quantity: ['', [Validators.required, Validators.min(1)]],
-    });
-
-    this.items.push(item);
+  protected add() {
+    this.gr.addItem();
   }
 }

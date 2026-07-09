@@ -2,10 +2,11 @@ import { Component, signal } from '@angular/core';
 import { GroceryOrderForm } from './components/grocery-order-form/grocery-order-form';
 import { appTagline, appTitle, footerText } from './header-vars';
 import { Footer } from './components/footer/footer';
+import { ProfileForm } from './components/profile-form/profile-form';
 
 @Component({
   selector: 'app-root',
-  imports: [GroceryOrderForm, Footer],
+  imports: [GroceryOrderForm, Footer, ProfileForm],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

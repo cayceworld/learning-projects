@@ -9,11 +9,11 @@
       <div [formGroupName]="i">
         <input formControlName="product" placeholder="product" />
         <input formControlName="quantity" placeholder="quantity" />
-        <button (click)="removeItem(i)" type="button">Remove item</button>
+        <button (click)="remove(i)" type="button">Remove item</button>
       </div>
     }
   </fieldset>
-  <button type="button" (click)="addItem()">Add item</button>
+  <button type="button" (click)="add()">Add item</button>
 
 
   <button type="button" [disabled]="order.invalid">Place order</button>

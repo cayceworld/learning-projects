@@ -1,19 +1,21 @@
 import { inject, Injectable } from '@angular/core';
 import { FormArray, FormBuilder, Validators } from '@angular/forms';
 import { GroceryValidator } from '../validators/grocery.validator';
+import { BANNED_PRODUCT } from '../tokens/banned-product';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Grocery {
   protected fb = inject(FormBuilder);
+  protected bannedItem = inject(BANNED_PRODUCT);
 
   public order = this.fb.group({
     customer: ['', Validators.required],
     items: this.fb.array(
       [
         this.fb.group({
-          product: ['', [Validators.required, GroceryValidator('tobacco')]],
+          product: ['', [Validators.required, GroceryValidator(this.bannedItem.name)]],
           quantity: ['', [Validators.required, Validators.min(1)]],
         }),
       ],
@@ -31,7 +33,7 @@ export class Grocery {
 
   public addItem(): void {
     const item = this.fb.group({
-      product: ['', [Validators.required, GroceryValidator('tobacco')]],
+      product: ['', [Validators.required, GroceryValidator(this.bannedItem.name)]],
       quantity: ['', [Validators.required, Validators.min(1)]],
     });
 

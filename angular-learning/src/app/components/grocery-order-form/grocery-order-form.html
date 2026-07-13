@@ -1,4 +1,4 @@
-<form [formGroup]="order">
+<form [formGroup]="order" (ngSubmit)="sendOrder()">
   <label>Name:
     <input type="text" formControlName="customer" />
   </label>
@@ -16,7 +16,12 @@
   <button type="button" (click)="add()">Add item</button>
 
 
-  <button type="button" [disabled]="order.invalid">Place order</button>
+  <button type="submit" [disabled]="order.invalid || submitting()">Place order</button>
+  @if(submitting()){
+    <p>Submitting order...</p>
+  } @else if (submitError()){
+    <p>Something went wrong...</p>
+  }
   <p>Order for {{ order.value.customer | titlecase }}</p>
   <p>{{ order.value.customer | slice:0:3 | uppercase }}</p>
   @if (order.valid) {

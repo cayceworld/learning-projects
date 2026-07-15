@@ -4,6 +4,7 @@ import { BANNED_PRODUCT } from './tokens/banned-product';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
+import { provideStore } from '@ngrx/store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,5 +13,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     { provide: BANNED_PRODUCT, useValue: { name: 'tobacco' } },
     provideRouter(routes),
-  ],
+    provideStore()
+],
 };

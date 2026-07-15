@@ -1,13 +1,13 @@
-import { Component, effect, inject, resource, signal } from '@angular/core';
-import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, effect, inject, signal } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { GroceryValidator } from '../../validators/grocery.validator';
 import { UnitLabelPipe } from '../../pipes/unit-label-pipe';
 import { ItemCountPipe } from '../../pipes/item-count-pipe';
-import { debounceTime, distinctUntilChanged, firstValueFrom } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Grocery } from '../../services/grocery';
 import { HttpClient } from '@angular/common/http';
+import { OrderNotification } from '../../services/order-notification';
 
 @Component({
   selector: 'app-grocery-order-form',
@@ -26,6 +26,8 @@ export class GroceryOrderForm {
   protected gr = inject(Grocery);
   protected order = this.gr.order;
   protected items = this.gr.items;
+
+  protected orderNotificationService = inject(OrderNotification);
 
   protected http = inject(HttpClient);
 
@@ -58,7 +60,10 @@ export class GroceryOrderForm {
     this.http
       .post('https://jsonplaceholder.typicode.com/posts', this.order.getRawValue())
       .subscribe({
-        next: () => this.submitting.set(false),
+        next: () => {
+          this.submitting.set(false);
+          this.orderNotificationService.notify('Your order was successfully placed.');
+        },
         error: () => {
           this.submitting.set(false);
           this.submitError.set(true);

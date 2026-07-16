@@ -8,6 +8,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Grocery } from '../../services/grocery';
 import { HttpClient } from '@angular/common/http';
 import { OrderNotification } from '../../services/order-notification';
+import { Store } from '@ngrx/store';
+import { sendNotification } from './grocery.actions';
 
 @Component({
   selector: 'app-grocery-order-form',
@@ -39,6 +41,8 @@ export class GroceryOrderForm {
     { initialValue: 'John' },
   );
 
+  private readonly store = inject(Store);
+
   constructor() {
     effect(() => {
       console.log('New customer:', this.customerValue());
@@ -63,6 +67,7 @@ export class GroceryOrderForm {
         next: () => {
           this.submitting.set(false);
           this.orderNotificationService.notify('Your order was successfully placed.');
+          this.store.dispatch(sendNotification({ message: 'Your order was successfully placed.' }));
         },
         error: () => {
           this.submitting.set(false);

@@ -10,5 +10,5 @@ export const routes: Routes = [
   { path: 'grocery', component: GroceryOrderForm, canActivate: [groceryGuard] },
   { path: 'user-form', component: UserForm },
   { path: 'nickname', component: ProfileForm },
-  { path: '', redirectTo: 'grocery', pathMatch: 'full' },
+  { path: '', redirectTo: 'quote', pathMatch: 'full' },
 ];

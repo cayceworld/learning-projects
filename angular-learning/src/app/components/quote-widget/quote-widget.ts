@@ -1,8 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { loadQuote } from './quote.actions';
-import { selectQuote, selectQuoteError, selectQuoteLoading } from './quote.selectors';
+import { QuoteFacade } from './quote.facade';
 
 @Component({
   selector: 'app-quote-widget',
@@ -10,13 +7,13 @@ import { selectQuote, selectQuoteError, selectQuoteLoading } from './quote.selec
   templateUrl: './quote-widget.html',
 })
 export class QuoteWidget {
-  private readonly store = inject(Store);
+  private readonly quoteFacade = inject(QuoteFacade);
 
-  protected readonly quote = toSignal(this.store.select(selectQuote), { initialValue: null });
-  protected readonly loading = toSignal(this.store.select(selectQuoteLoading), { initialValue: false });
-  protected readonly error = toSignal(this.store.select(selectQuoteError), { initialValue: false });
+  protected readonly quote = this.quoteFacade.quote;
+  protected readonly loading = this.quoteFacade.loading
+  protected readonly error = this.quoteFacade.error;
 
   protected fetchQuote(): void {
-    this.store.dispatch(loadQuote());
+    this.quoteFacade.getQuote();
   }
 }

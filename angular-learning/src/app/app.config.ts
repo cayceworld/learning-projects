@@ -18,6 +18,6 @@ export const appConfig: ApplicationConfig = {
     { provide: BANNED_PRODUCT, useValue: { name: 'tobacco' } },
     provideRouter(routes),
     provideStore({ grocery: groceryReducer, quote: quoteReducer }),
-    provideEffects(QuoteEffects),
+    provideEffects([QuoteEffects]),
   ],
 };

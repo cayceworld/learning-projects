@@ -5,6 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
+import { groceryReducer } from './components/grocery-order-form/grocery.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,6 +14,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     { provide: BANNED_PRODUCT, useValue: { name: 'tobacco' } },
     provideRouter(routes),
-    provideStore()
-],
+    provideStore({ grocery: groceryReducer }),
+  ],
 };

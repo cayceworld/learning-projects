@@ -10,6 +10,7 @@ import { HttpClient } from '@angular/common/http';
 import { OrderNotification } from '../../services/order-notification';
 import { Store } from '@ngrx/store';
 import { sendNotification } from './grocery.actions';
+import { notifications, notificationsTotal } from './grocery.selectors';
 
 @Component({
   selector: 'app-grocery-order-form',
@@ -42,10 +43,13 @@ export class GroceryOrderForm {
   );
 
   private readonly store = inject(Store);
+  protected readonly totalNotifications = toSignal(this.store.select(notificationsTotal));
+  protected readonly notifications = this.store.selectSignal(notifications);
 
   constructor() {
     effect(() => {
       console.log('New customer:', this.customerValue());
+      console.log('Notifications count', this.totalNotifications());
     });
   }
 
@@ -53,11 +57,11 @@ export class GroceryOrderForm {
     this.gr.removeItem(i);
   }
 
-  protected add() {
+  protected add(): void {
     this.gr.addItem();
   }
 
-  protected sendOrder() {
+  protected sendOrder(): void {
     this.submitting.set(true);
     this.submitError.set(false);
 

@@ -17,9 +17,9 @@
 
 
   <button type="submit" [disabled]="order.invalid || submitting()">Place order</button>
-  @if(submitting()){
+  @if (submitting()) {
     <p>Submitting order...</p>
-  } @else if (submitError()){
+  } @else if (submitError()) {
     <p>Something went wrong...</p>
   }
   <p>Order for {{ order.value.customer | titlecase }}</p>
@@ -32,6 +32,12 @@
   }
 
   <p>{{ items.controls | itemCount }}</p>
+
+  <p>Notifications count: {{ totalNotifications() }}</p>
+
+  @for (message of notifications(); track message) {
+    <p>{{ message }}</p>
+  }
 
 
 </form>

@@ -8,16 +8,18 @@ export function searchProducts(products: Product[], search: string): Product[] {
     return products.filter((product) => product.getName().includes(parsedSearch) || product.getDescription().includes(parsedSearch))
 }
 
-// TODO: investigate type errors
 export function sortProduct(products: Product[], sortRule: SortRule): Product[] {
+    // if (products.length === 0 ) return []
+    // if (!Object.keys(Product).includes(sortRule)) {
+    //     throw new Error('sort rule is invalid')
+    // }
 
-    const key = sortRule as SortRule;
     if (sortRule === "price") {
-        return products.sort((a, b): number => a[key] - b[key])
-    } else if (sortRule === "ID" || sortRule === "name") {
+        return products.sort((a, b): number => a[sortRule] - b[sortRule])
+    } else {
         return products.sort((a, b) => {
-            const itemA = a[key].toLowerCase();
-            const itemB = b[key].toLowerCase();
+            const itemA = a[sortRule].toLowerCase();
+            const itemB = b[sortRule].toLowerCase();
 
             if (itemA < itemB) {
                 return -1;

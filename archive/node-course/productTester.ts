@@ -1,5 +1,5 @@
 import {Product, Review} from "./product";
-import {searchProducts} from "./productFunction";
+import {searchProducts, sortProduct} from "./productFunction";
 
 const reviews: Review[] = [
     {
@@ -40,9 +40,9 @@ const reviews: Review[] = [
     }
 ];
 
-const productOne = new Product('001', 'test', 'this is test', 23,
+const productOne = new Product('002', 'btest', 'this is test', 23,
     'prius', ["M", "S"], "M", 1, new Date(), reviews, ['abc', 'bca']);
-const productTwo = new Product('002', 'my prod', 'this is text', 23,
+const productTwo = new Product('001', 'amy prod', 'this is text', 18,
     'prius', ["M", "S"], "M", 1, new Date(), reviews, ['abc', 'bca']);
 
 
@@ -65,3 +65,8 @@ console.log("reviews:", productOne.getReviews())
 console.log('average rating:', productOne.getAverageRating())
 
 console.log("search result:",searchProducts([productOne, productTwo], 'tex'));
+
+console.log("sort result:",sortProduct([productOne, productTwo], 'ID'));
+console.log("sort result:",sortProduct([productOne, productTwo], 'name'));
+console.log("sort result:",sortProduct([productOne, productTwo], 'price'));
+

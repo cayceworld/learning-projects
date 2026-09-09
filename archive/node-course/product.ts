@@ -10,11 +10,13 @@ export interface Review {
     rating: {
         [key in RatingKey]: unknown;
     };
+    // rating: Record<RatingKey, unknown>
 }
 
 
 export class Product {
     private ID: string;
+    // private id: string;
     private name: string;
     private description: string;
     private price: number;
@@ -172,6 +174,12 @@ export class Product {
                 }
             }
 
+            // for (const value of Object.values(review.rating)) {
+            //     if (typeof value === "number") {
+            //         ratingNumbers.push(value);
+            //     }
+            // }
+
             averageRatingPerReview.push(this.calculateAverageNumber(ratingNumbers))
         }
 
@@ -183,5 +191,6 @@ export class Product {
         return nums.reduce((acc, num) => {
             return acc + num
         })
+        // divide by length 
     }
 }

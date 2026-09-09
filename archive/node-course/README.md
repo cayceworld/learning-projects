@@ -1,0 +1,1 @@
+Run productTester.ts with `npx tsx productTester.ts`.

@@ -42,4 +42,21 @@ const reviews: Review[] = [
 const product = new Product('001', 'test', 'this is test', 23,
     'prius', ["M", "S"], "M", 1, new Date(), reviews, ['abc', 'bca']);
 
-console.log(product)
+
+console.log({product})
+console.log("review:", product.getReviewById("001"));
+console.log("image:", product.getImage());
+console.log("size:", product.getSizes());
+
+product.addSize('XXL');
+console.log("size:", product.getSizes());
+product.deleteSize('XXL');
+console.log("size:", product.getSizes());
+
+console.log("reviews:", product.getReviews())
+product.addReview(reviews[2]);
+console.log("reviews:", product.getReviews())
+product.deleteReview("003")
+console.log("reviews:", product.getReviews())
+
+console.log('average rating:', product.getAverageRating())

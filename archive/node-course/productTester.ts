@@ -1,4 +1,5 @@
 import {Product, Review} from "./product";
+import {searchProducts} from "./productFunction";
 
 const reviews: Review[] = [
     {
@@ -39,24 +40,28 @@ const reviews: Review[] = [
     }
 ];
 
-const product = new Product('001', 'test', 'this is test', 23,
+const productOne = new Product('001', 'test', 'this is test', 23,
+    'prius', ["M", "S"], "M", 1, new Date(), reviews, ['abc', 'bca']);
+const productTwo = new Product('002', 'my prod', 'this is text', 23,
     'prius', ["M", "S"], "M", 1, new Date(), reviews, ['abc', 'bca']);
 
 
-console.log({product})
-console.log("review:", product.getReviewById("001"));
-console.log("image:", product.getImage());
-console.log("size:", product.getSizes());
+console.log({product: productOne})
+console.log("review:", productOne.getReviewById("001"));
+console.log("image:", productOne.getImage());
+console.log("size:", productOne.getSizes());
 
-product.addSize('XXL');
-console.log("size:", product.getSizes());
-product.deleteSize('XXL');
-console.log("size:", product.getSizes());
+productOne.addSize('XXL');
+console.log("size:", productOne.getSizes());
+productOne.deleteSize('XXL');
+console.log("size:", productOne.getSizes());
 
-console.log("reviews:", product.getReviews())
-product.addReview(reviews[2]);
-console.log("reviews:", product.getReviews())
-product.deleteReview("003")
-console.log("reviews:", product.getReviews())
+console.log("reviews:", productOne.getReviews())
+productOne.addReview(reviews[2]);
+console.log("reviews:", productOne.getReviews())
+productOne.deleteReview("003")
+console.log("reviews:", productOne.getReviews())
 
-console.log('average rating:', product.getAverageRating())
+console.log('average rating:', productOne.getAverageRating())
+
+console.log("search result:",searchProducts([productOne, productTwo], 'tex'));

@@ -1,1 +1,1 @@
-Run productTester.ts with `npx tsx productTester.ts`.
+Run modules with `npx tsx module-name.ts`.

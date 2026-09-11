@@ -9,7 +9,7 @@ export const validator = {
         if (input.length > 25) {
             return false;
         }
-        return /^[0-9+ ()\-][0-9 ()\-]*$/.test(input);
+        return /^(?=(?:([+ ()-]*\d){10}|([+ ()-]*\d){12})$)/.test(input);
     }
 
 }

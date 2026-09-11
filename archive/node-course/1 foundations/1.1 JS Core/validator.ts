@@ -10,7 +10,10 @@ export const validator = {
             return false;
         }
         return /^(?=(?:([+ ()-]*\d){10}|([+ ()-]*\d){12})$)/.test(input);
-    }
+    },
+     validatePassword(input: string){
+        return /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9_]{8,}$/.test(input);
+     }
 
 }
 

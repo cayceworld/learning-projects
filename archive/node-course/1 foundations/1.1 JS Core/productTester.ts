@@ -1,5 +1,4 @@
 import {Clothes} from "./clothes";
-import {searchProducts, sortProduct} from "./productFunction";
 import {Review} from "./abstractProduct";
 
 const reviews: Review[] = [
@@ -41,33 +40,8 @@ const reviews: Review[] = [
     }
 ];
 
-const productOne = new Clothes('002', 'btest', 'this is test', 23,
+const clothesOne = new Clothes('002', 'btest', 'this is test', 23,
     'prius', 1, new Date, reviews, ['abc', 'bca'], ["M", "S"], "M", "plastic", "red");
-const productTwo = new Clothes('001', 'amy prod', 'this is text', 18,
+const clothesTwo = new Clothes('001', 'amy prod', 'this is text', 18,
     'prius', 1, new Date, reviews, ['abc', 'bca'], ["M", "S"], "S", "cotton", "blue");
-
-
-console.log({product: productOne})
-console.log("review:", productOne.getReviewById("001"));
-console.log("image:", productOne.getImage());
-console.log("size:", productOne.sizes);
-
-productOne.addSize('XXL');
-console.log("size:", productOne.sizes);
-productOne.deleteSize('XXL');
-console.log("size:", productOne.sizes);
-
-console.log("reviews:", productOne.getReviews())
-productOne.addReview(reviews[2]);
-console.log("reviews:", productOne.getReviews())
-productOne.deleteReview("003")
-console.log("reviews:", productOne.getReviews())
-
-console.log('average rating:', productOne.getAverageRating())
-
-console.log("search result:", searchProducts([productOne, productTwo], 'tex'));
-
-console.log("sort result:", sortProduct([productOne, productTwo], 'id'));
-console.log("sort result:", sortProduct([productOne, productTwo], 'name'));
-console.log("sort result:", sortProduct([productOne, productTwo], 'price'));
 

@@ -18,7 +18,8 @@ export abstract class AbstractProduct {
         private quantity: number,
         private date: Date,
         private reviews: Review[],
-        private images: string[]) {
+        private images: string[]
+    ) {
         this.id = id;
         this.name = name;
         this.description = description;

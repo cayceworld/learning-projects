@@ -11,33 +11,7 @@ export const validator = {
         }
         return /^(?=(?:([+ ()-]*\d){10}|([+ ()-]*\d){12})$)/.test(input);
     },
-     validatePassword(input: string){
+    validatePassword(input: string) {
         return /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9_]{8,}$/.test(input);
-     }
-
+    }
 }
-
-// Valid:
-// fi@secondpart.end
-// first-part@.se=cond%p.art.end
-// first.part@se=cond%part.r
-//
-// Invalid:
-// f@secondart.end,
-// first-part@.se=cond@part.end
-// -firstpart@.se=cond%.enddeded
-// firs_tpart@.se.en
-
-// console.log(validator.validateEmail("firs_tpart@.se.en"))
-
-// Valid:
-console.log(validator.validatePhone("+38 (099) 567 8901"))
-console.log(validator.validatePhone("+38 099 5 6 7 8 9  01"))
-console.log(validator.validatePhone("(09-9) 567-890-1"))
-console.log(validator.validatePhone("--  (099) 567 890-1"))
-
-// Invalid:
-console.log(validator.validatePhone("+38 (099) 567 8901 0"))
-console.log(validator.validatePhone("+38 099 a0000000"))
-console.log(validator.validatePhone("+38 (0989) 567 8901"))
-console.log(validator.validatePhone("+48 (0989) 567 8901"))

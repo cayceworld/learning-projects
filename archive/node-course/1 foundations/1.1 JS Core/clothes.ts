@@ -17,7 +17,8 @@ export class Clothes extends AbstractProduct {
         private _sizes: Size[],
         private _activeSize: Size,
         private _material: string,
-        private _color: string) {
+        private _color: string
+    ) {
         super(id, name, description, price, brand, quantity, date, reviews, images);
         this._sizes = _sizes;
         this._activeSize = _activeSize;

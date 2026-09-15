@@ -1,6 +1,3 @@
-//npx tsx "./1 foundations/1.1 JS Core/validator.ts"
-
-
 export const validator = {
     validateEmail(input: string): boolean {
         return /^[a-zA-Z0-9][a-zA-Z0-9.+-]{1,19}@[a-zA-Z0-9.!$%&’*+/=?^_-]{1,15}\.[a-z]{1,5}$/.test(input);

@@ -1,14 +1,14 @@
-import {Product} from "./product";
+import {Clothes} from "./clothes";
 
-type SortRule = "name" | "price" | "ID";
+type SortRule = "name" | "price" | "id";
 
-export function searchProducts(products: Product[], search: string): Product[] {
+export function searchProducts(products: Clothes[], search: string): Clothes[] {
     const parsedSearch = search.endsWith('*') ? search.slice(0, search.length - 1) : search;
 
     return products.filter((product) => product.getName().includes(parsedSearch) || product.getDescription().includes(parsedSearch))
 }
 
-export function sortProduct(products: Product[], sortRule: SortRule): Product[] {
+export function sortProduct(products: Clothes[], sortRule: SortRule): Clothes[] {
     // if (products.length === 0 ) return []
     // if (!Object.keys(Product).includes(sortRule)) {
     //     throw new Error('sort rule is invalid')

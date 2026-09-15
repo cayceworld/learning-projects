@@ -1,5 +1,3 @@
-type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL";
-
 type RatingKey = "service" | "price" | "value" | "quality";
 
 export interface Review {
@@ -10,30 +8,22 @@ export interface Review {
     rating: Record<RatingKey, unknown>
 }
 
-
-export class Product {
-    private ID: string;
-    private name: string;
-    private description: string;
-    private price: number;
-    private brand: string;
-    private sizes: Size[];
-    private activeSize: Size;
-    private quantity: number;
-    private date: Date;
-    private reviews: Review[];
-    private images: string[];
-
-    constructor(ID: string, name: string, description: string,
-                price: number, brand: string, sizes: Size[], activeSize: Size,
-                quantity: number, date: Date, reviews: Review[], images: string[]) {
-        this.ID = ID;
+export abstract class AbstractProduct {
+    protected constructor(
+        private id: string,
+        private name: string,
+        private description: string,
+        private price: number,
+        private brand: string,
+        private quantity: number,
+        private date: Date,
+        private reviews: Review[],
+        private images: string[]) {
+        this.id = id;
         this.name = name;
         this.description = description;
         this.price = price;
         this.brand = brand;
-        this.sizes = sizes;
-        this.activeSize = activeSize;
         this.quantity = quantity;
         this.date = date;
         this.reviews = reviews;
@@ -41,12 +31,12 @@ export class Product {
     }
 
 
-    getID(): string {
-        return this.ID;
+    getId(): string {
+        return this.id;
     }
 
     setID(value: string) {
-        this.ID = value;
+        this.id = value;
     }
 
     getName(): string {
@@ -81,21 +71,6 @@ export class Product {
         this.brand = value;
     }
 
-    getSizes(): Size[] {
-        return this.sizes;
-    }
-
-    setSizes(value: Size[]) {
-        this.sizes = value;
-    }
-
-    getActiveSize(): Size {
-        return this.activeSize;
-    }
-
-    setActiveSize(value: Size): void {
-        this.activeSize = value;
-    }
 
     getQuantity(): number {
         return this.quantity;
@@ -139,14 +114,6 @@ export class Product {
         return this.images[index];
     }
 
-    addSize(size: Size): void {
-        this.sizes.push(size);
-    }
-
-    deleteSize(size: Size): void {
-        this.sizes = this.sizes.filter((s) => s !== size);
-    }
-
     addReview(review: Review): void {
         this.reviews.push(review);
     }
@@ -178,5 +145,16 @@ export class Product {
         return nums.reduce((acc, num) => {
             return acc + num
         }) / nums.length;
+    }
+
+    getFullInformation(): string {
+        return `name: ${this.getName()}, id: ${this.getId()}\n` +
+            `description: ${this.getDescription()}, quantity: ${this.getQuantity()}\n` +
+            `reviews: ${this.getReviews()}, images: ${this.getImages()}\n` +
+            `date: ${this.getDate()}, brand: ${this.getBrand()}.`;
+    }
+
+    getPriceForQuantity(productsNumber: number): number {
+        return productsNumber * this.price;
     }
 }

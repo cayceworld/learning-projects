@@ -1,6 +1,6 @@
 import {AbstractProduct, Review} from "./abstractProduct";
 
-class Electronics extends AbstractProduct {
+export class Electronics extends AbstractProduct {
     constructor(
         id: string,
         name: string,

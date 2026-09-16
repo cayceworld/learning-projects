@@ -158,4 +158,11 @@ export abstract class AbstractProduct {
     getPriceForQuantity(productsNumber: number): number {
         return productsNumber * this.price;
     }
+
+    getOrSet<K extends keyof AbstractProduct>(property: K, value?: AbstractProduct[K]): AbstractProduct[K] | void {
+        if (value === undefined) {
+            return this[property];
+        }
+        this[property] = value;
+    }
 }

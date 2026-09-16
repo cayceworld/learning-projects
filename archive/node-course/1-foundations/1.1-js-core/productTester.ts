@@ -1,5 +1,6 @@
 import {Clothes} from "./clothes";
 import {Review} from "./abstractProduct";
+import {Electronics} from "./electronics";
 
 const reviews: Review[] = [
     {
@@ -40,8 +41,14 @@ const reviews: Review[] = [
     }
 ];
 
-const clothesOne = new Clothes('002', 'btest', 'this is test', 23,
+const clothesOne = new Clothes('001', 'btest', 'this is test', 23,
     'prius', 1, new Date, reviews, ['abc', 'bca'], ["M", "S"], "M", "plastic", "red");
-const clothesTwo = new Clothes('001', 'amy prod', 'this is text', 18,
+const clothesTwo = new Clothes('002', 'amy prod', 'this is text', 18,
     'prius', 1, new Date, reviews, ['abc', 'bca'], ["M", "S"], "S", "cotton", "blue");
 
+const electronicsOne = new Electronics('001', 'btest', 'this is test', 18,
+    'prius', 1, new Date, reviews, ['abc', 'bca'], 12, 41);
+const electronicsTwo = new Electronics('002', 'amy prod', 'this is text', 18,
+    'prius', 1, new Date, reviews, ['abc', 'bca'], 23, 25);
+
+console.log(electronicsTwo.getOrSet("name"));

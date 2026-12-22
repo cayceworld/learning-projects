@@ -35,4 +35,4 @@ tests, logging, and performance/scaling work. The full breakdown is in
 
 ## Status
 
-Not started yet — see `PROGRESS.md`.
+In progress — see `PROGRESS.md`.

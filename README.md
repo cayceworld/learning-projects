@@ -38,6 +38,7 @@ Finished or no longer active. They're here to show where I started, so expect ol
 | [parsing-test](archive/parsing-test) | Test React page that loads generated links |
 | [person-randomizer](archive/person-randomizer) | Node script that generates random people |
 | [react-mastering](archive/react-mastering) | React practice components in TypeScript |
+| [relay-learning](archive/relay-learning) | News feed in React, TypeScript, Relay and GraphQL, built on the official Relay tutorial |
 | [timer](archive/timer) | Timer in React |
 | [to-do-list](archive/to-do-list) | To-do board in React and Redux |
 | [waiter-app](archive/waiter-app) | Restaurant table manager in React and Redux. Known bug: refreshing a table page shows a blank screen |

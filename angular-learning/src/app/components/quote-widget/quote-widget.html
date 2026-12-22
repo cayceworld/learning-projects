@@ -1,0 +1,9 @@
+<button type="button" (click)="fetchQuote()" [disabled]="loading()">Get a random quote</button>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (error()) {
+  <p>Something went wrong.</p>
+} @else if (quote()) {
+  <p>{{ quote() }}</p>
+}

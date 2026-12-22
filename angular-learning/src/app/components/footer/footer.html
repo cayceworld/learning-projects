@@ -1,0 +1,8 @@
+<footer>
+  <p>{{ text() }}</p>
+  <button (click)="send()">emit</button>
+  <input placeholder="type something" [(ngModel)]="userInput" />
+  <p [style.color]="userInput() ? 'plum' : 'gray'">Your typed: {{ userInput() }}</p>
+  <p>Seconds on page: {{ tickers$ | async }}</p>
+  <p>Developer of this page: {{ developer$ | async }} has hobbies: {{ hobbies$ | async }}</p>
+</footer>

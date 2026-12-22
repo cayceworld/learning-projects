@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@types/node": "^22.20.3"
+  },
+  "dependencies": {
+    "typescript": "^7.0.2"
+  }
+}

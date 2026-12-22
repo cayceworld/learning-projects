@@ -1,0 +1,1 @@
+Run modules with `npx tsx module-name.ts`.

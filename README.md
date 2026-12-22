@@ -1,8 +1,8 @@
 # learning-projects
 
-Code I write while learning: what I'm studying now, and my old course and practice projects from 2021–2026. Every folder keeps its original commit history.
+Code I write while learning, and my old course and practice projects from 2021–2026. Every folder keeps its original commit history.
 
-## Learning now
+## Learning
 
 | Folder | What it is |
 |---|---|

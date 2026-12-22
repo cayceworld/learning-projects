@@ -1,0 +1,43 @@
+<form [formGroup]="order" (ngSubmit)="sendOrder()">
+  <label>Name:
+    <input type="text" formControlName="customer" />
+  </label>
+
+
+  <fieldset formArrayName="items">
+    @for (item of items.controls; track item; let i = $index) {
+      <div [formGroupName]="i">
+        <input formControlName="product" placeholder="product" />
+        <input formControlName="quantity" placeholder="quantity" />
+        <button (click)="remove(i)" type="button">Remove item</button>
+      </div>
+    }
+  </fieldset>
+  <button type="button" (click)="add()">Add item</button>
+
+
+  <button type="submit" [disabled]="order.invalid || submitting()">Place order</button>
+  @if (submitting()) {
+    <p>Submitting order...</p>
+  } @else if (submitError()) {
+    <p>Something went wrong...</p>
+  }
+  <p>Order for {{ order.value.customer | titlecase }}</p>
+  <p>{{ order.value.customer | slice:0:3 | uppercase }}</p>
+  @if (order.valid) {
+    <p>Items list:</p>
+    @for (item of items.controls; track item; let i = $index) {
+      <p> {{ item.value.product | titlecase }}: {{ item.value.quantity | unitLabel:"kg" }}</p>
+    }
+  }
+
+  <p>{{ items.controls | itemCount }}</p>
+
+  <p>Notifications count: {{ totalNotifications() }}</p>
+
+  @for (message of notifications(); track message) {
+    <p>{{ message }}</p>
+  }
+
+
+</form>

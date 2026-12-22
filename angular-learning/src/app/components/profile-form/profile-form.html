@@ -1,0 +1,23 @@
+<div>
+  <form [formGroup]="form">
+    <div>
+      <label appHighlight>Name:</label>
+      <input formControlName="name" />
+      @if (form.value.name) {
+        <h3>Hello, {{ form.value.name }}</h3>
+      }
+      <p *appUnless="Boolean(form.value.name)">Please enter your name</p>
+    </div>
+
+    <pre>{{ form.value | json }}</pre>
+  </form>
+  <div>
+    <label>Nickname:</label>
+    <input type="text" (ngModelChange)="nickname.set($event)" [ngModel]="nickname()">
+    @if (nickname()) {
+      <h3>Your nickname:{{ nickname() }}</h3>
+    }
+    <button (click)="pickRandom()" type="button">Surprise me</button>
+  </div>
+</div>
+

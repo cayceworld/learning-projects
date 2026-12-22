@@ -1,0 +1,45 @@
+<style>
+  body {
+    height: 100%;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+
+  }
+
+  header {
+    text-align: center;
+    border: 1px solid black;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+
+</style>
+
+<div class="container">
+  <app-header></app-header>
+  <header>
+    <h1>{{ appTitle }}</h1>
+    <p>{{ appTagline }}</p>
+  </header>
+
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+
+
+  <button (click)="showFooter.set(!showFooter())"> Toggle footer</button>
+
+  @if (showFooter()) {
+    <app-footer [text]="footerText" (message)="getMessage($event)"></app-footer>
+  }
+</div>
+
+

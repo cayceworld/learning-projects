@@ -1,0 +1,11 @@
+<nav>
+  <a routerLink="quote">Quote</a>
+  <a routerLink="grocery">Grocery</a>
+  <a routerLink="user-form">User Form</a>
+  <a routerLink="nickname">Pick Nickname</a>
+
+  @if (lastMessage()) {
+    <p>{{ lastMessage() }}</p>
+
+  }
+</nav>

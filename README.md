@@ -26,6 +26,7 @@ Finished or no longer active. They're here to show where I started, so expect ol
 | [chat-app](archive/chat-app) | Chat with Express and Socket.IO |
 | [coding-exercises](archive/coding-exercises) | Small JavaScript and TypeScript coding tasks |
 | [cofee-shop](archive/cofee-shop) | Coffee shop site in plain JavaScript |
+| [ConversAI](archive/ConversAI) | Group chat in React, TypeScript, Express and Socket.IO with JWT login, built together with backupvs |
 | [currency-base](archive/currency-base) | Currency converter in React, with tests |
 | [eyes-keeper](archive/eyes-keeper) | Break timer in Electron |
 | [first-server](archive/first-server) | First Express server |

@@ -40,6 +40,7 @@ Finished or no longer active. They're here to show where I started, so expect ol
 | [react-mastering](archive/react-mastering) | React practice components in TypeScript |
 | [timer](archive/timer) | Timer in React |
 | [to-do-list](archive/to-do-list) | To-do board in React and Redux |
+| [waiter-app](archive/waiter-app) | Restaurant table manager in React and Redux. Known bug: refreshing a table page shows a blank screen |
 | [watermark-node](archive/watermark-node) | Command-line tool that adds watermarks to images |
 
 `node_modules` is not included. Run `npm install` inside a project's folder first.

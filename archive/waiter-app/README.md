@@ -27,8 +27,8 @@ A restaurant table management app built with React, Redux, and JSON Server. It a
 ## Installation
 
 ```bash
-git clone https://github.com/cayceworld/waiter-app.git
-cd waiter-app
+git clone https://github.com/cayceworld/learning-projects.git
+cd learning-projects/archive/waiter-app
 yarn install
 yarn start
 

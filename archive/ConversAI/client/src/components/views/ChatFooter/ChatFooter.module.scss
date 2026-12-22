@@ -1,0 +1,39 @@
+@import "../../../styles/global";
+
+.footer {
+  padding: 10px;
+  background-color: $light;
+}
+
+.form {
+  display: flex;
+  gap: 20px;
+}
+
+.message {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  padding: 15px;
+}
+
+.sendBtn {
+  width: 60px;
+  background-color: $light;
+
+  .ico {
+    fill: $primary;
+    height: 35px;
+    width: 35px;
+  }
+  &:hover {
+    .ico {
+      fill: $primary-dark;
+    }
+  }
+  &:active {
+    transform: translate(0, -3px);
+    transition: transform 0.3s ease-out;
+  }
+}

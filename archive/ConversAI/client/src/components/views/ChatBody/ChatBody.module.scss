@@ -1,0 +1,76 @@
+@import "../../../styles/global";
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: $light;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.leaveChat_btn {
+  font-family: serif;
+  font-size: 16px;
+  padding: 10px;
+  width: 150px;
+  background-color: $red;
+  color: white;
+  border-radius: 7px;
+  &:hover {
+    background-color: $red-dark;
+  }
+  &:active {
+    transform: translate(0, 3px);
+    transition: transform 0.3s ease-out;
+  }
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
+  }
+}
+
+.container {
+  width: 100%;
+  background-color: #fff;
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.container > * {
+  margin-bottom: 10px;
+}
+
+.recipient {
+  background-color: $red-light;
+  width: 300px;
+  padding: 18px;
+  border-radius: 13px;
+  font-size: 15px;
+}
+
+.message_sender {
+  background-color: $green-light;
+  max-width: 300px;
+  padding: 18px;
+  border-radius: 10px;
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.chats > p {
+  font-size: 13px;
+}
+
+.sender_name {
+  text-align: right;
+}
+
+.status {
+  position: fixed;
+  bottom: 50px;
+  font-size: 13px;
+  font-style: italic;
+}

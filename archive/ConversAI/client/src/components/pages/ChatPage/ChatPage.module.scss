@@ -1,0 +1,13 @@
+.chat {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 0.8;
+}

@@ -1,0 +1,77 @@
+@import "../../../styles/global";
+
+.container {
+  margin: 0 25px;
+  border: 1px solid #000;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "username_input username_input"
+    "password_input password_input"
+    "button button";
+  gap: 15px;
+  padding: 20px;
+  box-shadow: 10px 5px 5px rgba(97, 97, 97, 0.178);
+
+  @include for-mobile-l {
+    grid-template-areas:
+      "header header"
+      "username_input username_input"
+      "password_input password_input"
+      "button button";
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.header {
+  grid-area: header;
+  font-size: 18px;
+  text-align: center;
+}
+
+.username_input {
+  grid-area: username_input;
+  border: 1px solid #000;
+  border-radius: 7px;
+  padding: 10px;
+
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
+  }
+}
+
+.password_input {
+  grid-area: password_input;
+  border: 1px solid #000;
+  border-radius: 7px;
+  padding: 10px;
+
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
+  }
+}
+
+.sing_cta {
+  grid-area: button;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: $primary;
+  color: #f9f5eb;
+  outline: none;
+  border: none;
+  border-radius: 7px;
+  font-family: serif;
+  padding: 10px;
+
+  &:hover {
+    background-color: $primary-dark;
+  }
+  &:active {
+    transform: translate(0, 3px);
+    transition: transform 0.3s ease-out;
+  }
+  &:focus {
+    box-shadow: rgb(165, 155, 155) 0px 0px 12px 0px;
+  }
+}
